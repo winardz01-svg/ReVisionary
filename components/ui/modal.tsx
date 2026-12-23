@@ -46,16 +46,16 @@ export function Modal({ open, onClose, title, description, children, footer, siz
       aria-modal="true"
       aria-label={title}
     >
-      <div className="fixed inset-0 bg-black/45 animate-fade-in" onClick={onClose} aria-hidden="true" />
+      <div className="fixed inset-0 bg-[#020617]/75 backdrop-blur-sm animate-fade-in" onClick={onClose} aria-hidden="true" />
       <div
         className={cn(
-          "relative z-10 my-auto w-full rounded-xl border border-border bg-surface rev-shadow-lg animate-scale-in",
+          "rev-card relative z-10 my-auto w-full rounded-2xl rev-shadow-lg animate-scale-in",
           SIZES[size],
         )}
       >
         <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
           <div className="min-w-0">
-            <h2 className="font-display text-xl leading-tight text-foreground">{title}</h2>
+            <h2 className="font-display text-xl font-semibold leading-tight tracking-tight text-foreground">{title}</h2>
             {description ? <p className="mt-1 text-[13px] text-muted">{description}</p> : null}
           </div>
           <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="Close dialog">

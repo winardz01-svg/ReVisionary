@@ -204,8 +204,8 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
 
   return (
     <div className="fixed inset-0 z-[90] flex items-start justify-center p-4 pt-[10vh]" role="dialog" aria-modal="true" aria-label="Search">
-      <div className="fixed inset-0 bg-black/45 animate-fade-in" onClick={onClose} aria-hidden="true" />
-      <div className="relative z-10 flex w-full max-w-xl flex-col overflow-hidden rounded-xl border border-border bg-surface rev-shadow-lg animate-scale-in">
+      <div className="fixed inset-0 bg-[#020617]/75 backdrop-blur-sm animate-fade-in" onClick={onClose} aria-hidden="true" />
+      <div className="rev-window relative z-10 flex w-full max-w-xl flex-col overflow-hidden animate-scale-in">
         <div className="flex items-center gap-2.5 border-b border-border px-4">
           <Search className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
           <input
@@ -254,7 +254,7 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
                       onClick={() => go(item)}
                       className={cn(
                         "flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors cursor-pointer",
-                        index === activeIndex ? "bg-accent-soft" : "hover:bg-surface-2",
+                        index === activeIndex ? "bg-accent-soft ring-1 ring-accent/20" : "hover:bg-surface-2",
                       )}
                     >
                       <Icon className={cn("h-4 w-4 shrink-0", index === activeIndex ? "text-accent" : "text-muted")} aria-hidden="true" />

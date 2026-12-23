@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { AppProviders } from "@/components/layout/providers";
@@ -6,16 +6,23 @@ import { themeInitScript } from "@/lib/theme";
 
 export const metadata: Metadata = {
   title: {
-    default: "Revisionary — Your entire IB revision system",
+    default: "Revisionary — Master the IB. Rethink how you revise.",
     template: "%s · Revisionary",
   },
   description:
-    "Revisionary is a revision workspace for IB Diploma Programme students. Learn with AI tools, practice IB-style questions, plan your study and track your progress.",
+    "Revisionary is an intelligent revision workspace for IB Diploma Programme students. Learn difficult concepts, practice IB-style questions, organize your study and track your progress.",
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#050811" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f6fb" },
+  ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

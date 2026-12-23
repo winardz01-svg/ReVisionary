@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Sidebar } from "./sidebar";
 import { Topbar } from "./topbar";
 import { CommandMenu } from "./command-menu";
+import { WorkspaceAmbient } from "@/components/visuals/ambient";
 import { PageSkeleton } from "@/components/ui/skeleton";
 import { useAppData } from "@/lib/store";
 import { cn } from "@/lib/utils";
@@ -53,7 +54,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [pathname]);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="rev-ambient relative min-h-screen">
+      <WorkspaceAmbient />
       <Sidebar
         collapsed={collapsed}
         onToggleCollapse={() => setCollapsed((c) => !c)}
@@ -62,12 +64,12 @@ export function AppShell({ children }: { children: ReactNode }) {
       />
       <div
         className={cn(
-          "flex min-h-screen flex-col transition-[padding] duration-200",
-          collapsed ? "lg:pl-[72px]" : "lg:pl-[252px]",
+          "relative z-10 flex min-h-screen flex-col transition-[padding] duration-300 ease-out",
+          collapsed ? "lg:pl-[76px]" : "lg:pl-[260px]",
         )}
       >
         <Topbar onOpenMobile={() => setMobileOpen(true)} onOpenSearch={() => setSearchOpen(true)} />
-        <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           {hydrated ? (
             <div key={pathname} className="animate-fade-up">
               {children}
@@ -76,7 +78,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <PageSkeleton />
           )}
         </main>
-        <footer className="border-t border-border px-4 py-4 text-center text-[12px] leading-relaxed text-muted sm:px-6 lg:px-8">
+        <footer className="border-t border-border/60 px-4 py-4 text-center text-[12px] leading-relaxed text-muted sm:px-6 lg:px-8">
           Revisionary · Demo workspace. Demo content is original and is not official IB material.
         </footer>
       </div>

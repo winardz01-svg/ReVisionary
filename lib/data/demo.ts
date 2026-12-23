@@ -492,7 +492,7 @@ export function createDemoData(): AppData {
     reflections,
     notifications,
     settings: {
-      theme: "light",
+      theme: "dark",
       dailyGoalMins: 90,
       preferredSessionMins: 45,
       notifications: { deadlines: true, studyReminders: true, weeklySummary: true },

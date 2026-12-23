@@ -43,7 +43,7 @@ export function DropdownPanel({ className, align = "right", ...props }: Dropdown
   return (
     <div
       className={cn(
-        "absolute top-full z-50 mt-2 origin-top rounded-xl border border-border bg-surface p-1.5 rev-shadow-lg animate-scale-in",
+        "rev-card absolute top-full z-50 mt-2 origin-top rounded-2xl p-1.5 rev-shadow-lg animate-scale-in",
         align === "right" ? "right-0" : "left-0",
         className,
       )}
@@ -57,7 +57,7 @@ export function DropdownItem({ className, ...props }: ButtonHTMLAttributes<HTMLB
     <button
       type="button"
       className={cn(
-        "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-foreground transition-colors hover:bg-surface-2 cursor-pointer focus-visible:outline-none focus-visible:bg-surface-2 disabled:pointer-events-none disabled:opacity-50",
+        "flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm text-foreground transition-colors hover:bg-surface-2 cursor-pointer focus-visible:outline-none focus-visible:bg-surface-2 disabled:pointer-events-none disabled:opacity-50",
         className,
       )}
       {...props}

@@ -23,10 +23,13 @@ export function ProgressBar({ value, className, indicatorClassName, size = "md",
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(clamped)}
-      className={cn("w-full overflow-hidden rounded-full bg-border/70", SIZES[size], className)}
+      className={cn("w-full overflow-hidden rounded-full bg-surface-3/80", SIZES[size], className)}
     >
       <div
-        className={cn("h-full rounded-full bg-accent transition-[width] duration-500 ease-out", indicatorClassName)}
+        className={cn(
+          "h-full rounded-full bg-accent shadow-[0_0_12px_-2px_var(--accent)] transition-[width] duration-700 ease-out",
+          indicatorClassName,
+        )}
         style={{ width: `${clamped}%` }}
       />
     </div>

@@ -87,12 +87,12 @@ export function BarChart({
                 <div
                   title={`${d.title ?? d.label}: ${d.value}${unit}`}
                   className={cn(
-                    "w-full rounded-t-[4px] transition-[height,background-color] duration-500 ease-out",
+                    "w-full rounded-t-md transition-[height,background-color,box-shadow] duration-500 ease-out",
                     d.value === 0
                       ? "bg-border/60"
                       : d.highlight
-                        ? "bg-accent"
-                        : "bg-accent/35 group-hover:bg-accent/60",
+                        ? "bg-[linear-gradient(180deg,var(--accent),color-mix(in_srgb,var(--iris)_75%,var(--accent)))] shadow-[0_0_18px_-4px_var(--accent)]"
+                        : "bg-accent/30 group-hover:bg-accent/55",
                   )}
                   style={{ height: `${Math.max(d.value > 0 ? 6 : 2, pct)}%` }}
                 />

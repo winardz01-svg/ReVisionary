@@ -20,6 +20,6 @@ export function applyTheme(theme: ThemePreference) {
 
 /**
  * Runs before hydration (inline in <head>) to set the theme class and avoid a flash.
- * Keep this as plain serialisable JS.
+ * Keep this as plain serialisable JS. Revisionary is dark-first, so the default is dark.
  */
-export const themeInitScript = `(function(){try{var raw=localStorage.getItem("${THEME_STORAGE_KEY}");var theme="light";if(raw){var parsed=JSON.parse(raw);if(parsed&&parsed.settings&&parsed.settings.theme){theme=parsed.settings.theme;}}var dark=theme==="dark"||(theme==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(dark){document.documentElement.classList.add("dark");}else{document.documentElement.classList.remove("dark");}}catch(e){}})();`;
+export const themeInitScript = `(function(){try{var raw=localStorage.getItem("${THEME_STORAGE_KEY}");var theme="dark";if(raw){var parsed=JSON.parse(raw);if(parsed&&parsed.settings&&parsed.settings.theme){theme=parsed.settings.theme;}}var dark=theme==="dark"||(theme==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(dark){document.documentElement.classList.add("dark");}else{document.documentElement.classList.remove("dark");}}catch(e){}})();`;

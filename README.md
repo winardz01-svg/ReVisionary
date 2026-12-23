@@ -6,16 +6,29 @@ Revisionary is a revision and learning workspace for IB Diploma Programme studen
 workspace, IB-style question practice, a study planner, progress analytics and an optional study reflection together
 in one product.
 
-This repository is the first foundation build: a polished, working application framework with real navigation,
-reusable components, local persistence and clear setup states for AI features.
+The interface uses a dark-first premium design system (midnight navy, electric cyan, restrained indigo), an animated
+3D orbital background on the landing hero, multi-column bento layouts, scroll reveals and a working light theme for
+the workspace. All features are real and persist locally; AI features show clear setup states until a provider key is
+configured.
 
 ## Tech stack
 
 - Next.js (App Router) with React and TypeScript
 - Tailwind CSS v4
 - Lucide icons
+- Three.js — lazy-loaded, pointer-events-none animated 3D hero background (pauses off-screen, respects reduced motion, falls back to CSS if WebGL is unavailable)
+- CSS motion utilities: scroll reveals, subtle card tilt, count-up statistics, hover and sheen effects
 - LocalStorage for local demo persistence
 - Server-side API routes prepared for OpenRouter (no AI keys in client code)
+
+## Design system
+
+- **Theme:** dark by default (`.dark` on `<html>`), with a cool porcelain light theme available in Settings → Appearance.
+- **Tokens:** defined in `app/globals.css` (`background`, `surface`, `surface-2`, `surface-3`, `foreground`, `muted`, `border`, `accent`, `iris`, `ring`).
+- **Surfaces:** `.rev-card`, `.rev-glass`, `.rev-window`, `.rev-ambient`, `.rev-grid-bg`, `.rev-shadow*`.
+- **Motion components:** `components/visuals/` — `orbital-background.tsx` (Three.js scene), `ambient.tsx` (workspace CSS ambient), `reveal.tsx`, `tilt.tsx`, `count-up.tsx`.
+- **Brand:** `components/ui/logo.tsx` (orbital mark and wordmark).
+- **Landing page:** always rendered dark with a horizontal navbar, split hero, stats strip, five product previews, feature bento, how-it-works steps and subject group grid.
 
 ## Getting started
 

@@ -3,8 +3,8 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
-  Brain,
   CalendarDays,
   CheckCircle2,
   Circle,
@@ -18,8 +18,8 @@ import {
   SquarePen,
   Target,
   TrendingUp,
+  type LucideIcon,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { useAppData } from "@/lib/store";
 import {
   getContinueItems,
@@ -107,12 +107,14 @@ export function DashboardView() {
   const continueItems = getContinueItems(data, 4);
   const todayMinutes = getTodayCompletedMinutes(data);
   const goal = data.settings.dailyGoalMins;
+  const goalPct = goal > 0 ? Math.min(100, Math.round((todayMinutes / goal) * 100)) : 0;
   const daysLeft = examDaysLeft(profile.examSession);
   const selectedSubjects = profile.subjects.flatMap((s) => {
     const subject = getSubject(s.subjectId);
     return subject ? [{ ...s, subject }] : [];
   });
   const subjectCount = new Set(data.progress.map((p) => p.topicId)).size;
+  const completedTaskCount = data.tasks.filter((t) => t.completed).length;
 
   const nextSession = plannedSessions[0];
   const nextTask = upcoming[0];
@@ -121,98 +123,158 @@ export function DashboardView() {
   const quickActions: { href: string; label: string; description: string; icon: LucideIcon }[] = [
     {
       href: "/learn?tool=tutor",
-      label: "Ask the AI tutor",
-      description: "Work through a concept",
+      label: "AI tutor",
+      description: "Ask a question",
       icon: Sparkles,
     },
     {
       href: "/learn?tool=summarizer",
-      label: "Generate a summary",
-      description: "Turn notes into revision notes",
+      label: "Summary",
+      description: "Notes to revision",
       icon: FileText,
     },
     {
       href: "/learn?tool=mindmap",
-      label: "Create a mind map",
-      description: "Organise a topic visually",
+      label: "Mind map",
+      description: "Organise visually",
       icon: Network,
     },
     {
       href: "/practice",
-      label: "Start practice",
-      description: "Answer an IB-style question",
+      label: "Practice",
+      description: "IB-style question",
       icon: SquarePen,
     },
     {
       href: "/practice?view=library",
-      label: "Open past papers",
-      description: "Browse the question library",
+      label: "Question bank",
+      description: "Browse the library",
       icon: BookOpen,
     },
     {
       href: "/plan?new=1",
-      label: "Create a study plan",
-      description: "Add a task or session",
+      label: "New task",
+      description: "Add to planner",
       icon: CalendarDays,
+    },
+  ];
+
+  const statTiles: {
+    label: string;
+    value: string;
+    hint: string;
+    icon: LucideIcon;
+    bar?: number;
+  }[] = [
+    {
+      label: "Overall mastery",
+      value: overallMastery !== null ? `${overallMastery}%` : "—",
+      hint: `${selectedSubjects.length} ${selectedSubjects.length === 1 ? "subject" : "subjects"} selected`,
+      icon: Target,
+      bar: overallMastery ?? 0,
+    },
+    {
+      label: "Practice accuracy",
+      value: practiceStats.accuracy !== null ? `${practiceStats.accuracy}%` : "—",
+      hint: practiceStats.accuracy !== null ? "From completed questions" : "Answer a question to start",
+      icon: TrendingUp,
+      bar: practiceStats.accuracy ?? 0,
+    },
+    {
+      label: "Studied today",
+      value: formatMinutes(todayMinutes),
+      hint: `Goal ${formatMinutes(goal)} · ${goalPct}%`,
+      icon: Clock,
+      bar: goalPct,
+    },
+    {
+      label: "Tasks completed",
+      value: String(completedTaskCount),
+      hint: `${tasksDoneToday} completed today`,
+      icon: CheckCircle2,
+      bar: data.tasks.length > 0 ? Math.round((completedTaskCount / data.tasks.length) * 100) : 0,
     },
   ];
 
   return (
     <div className="space-y-5">
-      {/* Welcome */}
-      <section className="relative overflow-hidden rounded-xl border border-border bg-surface p-5 rev-shadow sm:p-6">
+      {/* Welcome + next activity */}
+      <section className="rev-card relative overflow-hidden rounded-2xl p-5 sm:p-6">
         <div
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[45%] rev-grid-bg opacity-70 [mask-image:linear-gradient(to_left,black,transparent)] lg:block"
+          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[52%] rev-grid-bg opacity-60 [mask-image:linear-gradient(to_left,black,transparent)] lg:block"
           aria-hidden="true"
         />
-        <div className="relative grid gap-5 lg:grid-cols-[1.55fr_1fr] lg:items-center">
+        <div
+          className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-iris/20 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -left-20 -bottom-32 h-64 w-64 rounded-full bg-accent/10 blur-3xl"
+          aria-hidden="true"
+        />
+
+        <div className="relative grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-center">
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="accent">Demo workspace</Badge>
               <span className="text-[12px] font-medium text-muted">{formatDateLong(today)}</span>
             </div>
-            <h2 className="mt-3 font-display text-[28px] leading-tight tracking-tight text-foreground sm:text-[32px]">
+            <h2 className="mt-3 font-display text-[28px] font-semibold leading-[1.08] tracking-[-0.02em] text-foreground sm:text-[34px]">
               {greeting}, {firstName}.
             </h2>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
-              {profile.academicLevel} · {profile.examSession} session
-              {daysLeft !== null ? ` · ${daysLeft} days to go` : ""} · {levelSummary(profile.subjects)}
+            <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted">
+              <span>
+                {profile.academicLevel} · {profile.examSession} session
+              </span>
+              {daysLeft !== null ? (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-medium text-accent">{daysLeft} days to go</span>
+                </>
+              ) : null}
+              <span aria-hidden="true">·</span>
+              <span>{levelSummary(profile.subjects)}</span>
             </p>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-foreground">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-foreground/90">
               {overdueCount > 0
                 ? `You have ${overdueCount} overdue ${overdueCount === 1 ? "task" : "tasks"}. Move one to today and make a start — small sessions add up.`
                 : plannedSessions.length > 0
                   ? "You have a plan for today. Start with the first session and keep your focus on one thing at a time."
                   : "No sessions are planned yet today. Pick one topic and try a short focused session."}
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-muted">
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-4 w-4 text-accent" aria-hidden="true" />
-                {formatMinutes(todayMinutes)} studied today
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Target className="h-4 w-4 text-accent" aria-hidden="true" />
-                Goal: {formatMinutes(goal)}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-accent" aria-hidden="true" />
-                {data.tasks.filter((t) => t.completed).length} tasks completed
-              </span>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <Link href="/learn" className={buttonStyles({ size: "sm" })}>
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                Open learning workspace
+              </Link>
+              <Link href="/practice" className={buttonStyles({ variant: "secondary", size: "sm" })}>
+                <SquarePen className="h-3.5 w-3.5" aria-hidden="true" />
+                Practise a question
+              </Link>
             </div>
           </div>
 
           {/* Next up */}
-          <div className="rounded-xl border border-border bg-surface-2/80 p-4">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">Next study activity</p>
+          <div className="relative overflow-hidden rounded-2xl border border-accent/25 bg-[linear-gradient(140deg,color-mix(in_srgb,var(--accent)_16%,transparent),color-mix(in_srgb,var(--iris)_16%,transparent))] p-4 backdrop-blur-sm">
+            <div
+              className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full border border-accent/20"
+              aria-hidden="true"
+            />
+            <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_var(--accent)]" aria-hidden="true" />
+              Next study activity
+            </p>
             {nextSession ? (
               <>
-                <p className="mt-2 text-[15px] font-semibold leading-snug text-foreground">{nextSession.title}</p>
+                <p className="mt-2.5 font-display text-[17px] font-semibold leading-snug tracking-tight text-foreground">
+                  {nextSession.title}
+                </p>
                 <p className="mt-1 text-[13px] text-muted">
                   Planned session · {getSubjectName(nextSession.subjectId)} · {formatMinutes(nextSession.minutes)}
                 </p>
                 <Link
                   href={`/learn?tool=tutor&subject=${nextSession.subjectId}${nextSession.topicId ? `&topic=${nextSession.topicId}` : ""}`}
-                  className={buttonStyles({ variant: "primary", size: "sm", className: "mt-3.5 w-full" })}
+                  className={buttonStyles({ variant: "primary", size: "sm", className: "mt-4 w-full" })}
                 >
                   <Play className="h-3.5 w-3.5" aria-hidden="true" />
                   Start session
@@ -220,19 +282,21 @@ export function DashboardView() {
               </>
             ) : nextTask ? (
               <>
-                <p className="mt-2 text-[15px] font-semibold leading-snug text-foreground">{nextTask.title}</p>
+                <p className="mt-2.5 font-display text-[17px] font-semibold leading-snug tracking-tight text-foreground">
+                  {nextTask.title}
+                </p>
                 <p className="mt-1 text-[13px] text-muted">
                   {getSubjectName(nextTask.subjectId)} · Due {formatRelativeDay(nextTask.deadline).toLowerCase()} ·{" "}
                   {formatMinutes(nextTask.durationMins)}
                 </p>
-                <Link href="/plan" className={buttonStyles({ variant: "primary", size: "sm", className: "mt-3.5 w-full" })}>
+                <Link href="/plan" className={buttonStyles({ variant: "primary", size: "sm", className: "mt-4 w-full" })}>
                   Open planner
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </>
             ) : nextWeak ? (
               <>
-                <p className="mt-2 text-[15px] font-semibold leading-snug text-foreground">
+                <p className="mt-2.5 font-display text-[17px] font-semibold leading-snug tracking-tight text-foreground">
                   Revise {nextWeak.topic.title}
                 </p>
                 <p className="mt-1 text-[13px] text-muted">
@@ -240,22 +304,46 @@ export function DashboardView() {
                 </p>
                 <Link
                   href={`/learn?tool=tutor&subject=${nextWeak.subjectId}&topic=${nextWeak.topic.id}`}
-                  className={buttonStyles({ variant: "primary", size: "sm", className: "mt-3.5 w-full" })}
+                  className={buttonStyles({ variant: "primary", size: "sm", className: "mt-4 w-full" })}
                 >
                   Start a session
                 </Link>
               </>
             ) : (
               <>
-                <p className="mt-2 text-[15px] font-semibold leading-snug text-foreground">Try a practice question</p>
+                <p className="mt-2.5 font-display text-[17px] font-semibold leading-snug tracking-tight text-foreground">
+                  Try a practice question
+                </p>
                 <p className="mt-1 text-[13px] text-muted">Short IB-style questions with mark schemes.</p>
-                <Link href="/practice" className={buttonStyles({ variant: "primary", size: "sm", className: "mt-3.5 w-full" })}>
+                <Link href="/practice" className={buttonStyles({ variant: "primary", size: "sm", className: "mt-4 w-full" })}>
                   Open practice
                 </Link>
               </>
             )}
           </div>
         </div>
+      </section>
+
+      {/* Stat tiles */}
+      <section aria-label="Study statistics" className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        {statTiles.map((tile) => {
+          const Icon = tile.icon;
+          return (
+            <div key={tile.label} className="rev-card rounded-2xl p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">{tile.label}</p>
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent-soft text-accent">
+                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </div>
+              <p className="mt-2 font-display text-[28px] font-semibold leading-none tracking-tight tabular-nums text-foreground sm:text-[32px]">
+                {tile.value}
+              </p>
+              <p className="mt-2 text-[12px] leading-snug text-muted">{tile.hint}</p>
+              <ProgressBar value={tile.bar ?? 0} size="sm" className="mt-3" label={`${tile.label} progress`} />
+            </div>
+          );
+        })}
       </section>
 
       {/* Quick actions */}
@@ -267,14 +355,14 @@ export function DashboardView() {
               <Link
                 key={action.href}
                 href={action.href}
-                className="group flex flex-col gap-2.5 rounded-xl border border-border bg-surface p-4 rev-shadow transition-all duration-150 hover:-translate-y-0.5 hover:border-border-strong hover:rev-shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-border/80 bg-surface/60 p-3.5 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-surface-2/70 hover:shadow-[0_16px_40px_-24px_var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-soft text-accent transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent transition-colors duration-200 group-hover:bg-accent group-hover:text-accent-foreground">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <span>
-                  <span className="block text-[13px] font-semibold leading-snug text-foreground">{action.label}</span>
-                  <span className="mt-0.5 hidden text-[12px] leading-snug text-muted sm:block">{action.description}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[13px] font-semibold text-foreground">{action.label}</span>
+                  <span className="mt-0.5 hidden truncate text-[11px] text-muted sm:block">{action.description}</span>
                 </span>
               </Link>
             );
@@ -283,8 +371,8 @@ export function DashboardView() {
       </section>
 
       {/* Today + Continue learning */}
-      <div className="grid gap-5 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
+      <div className="grid gap-5 lg:grid-cols-12">
+        <Card className="rounded-2xl lg:col-span-8">
           <CardHeader>
             <div>
               <CardTitle>Today&apos;s overview</CardTitle>
@@ -296,21 +384,25 @@ export function DashboardView() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-3 gap-2.5">
-              <div className="rounded-lg border border-border bg-surface-2/70 px-3 py-2.5">
-                <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-muted">Planned</p>
-                <p className="mt-1 font-display text-2xl leading-none text-foreground">{plannedSessions.length}</p>
+              <div className="rounded-xl border border-border/80 bg-surface-2/50 px-3 py-2.5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">Planned</p>
+                <p className="mt-1 font-display text-2xl font-semibold leading-none tabular-nums text-foreground">
+                  {plannedSessions.length}
+                </p>
                 <p className="mt-1 text-[11px] text-muted">sessions left</p>
               </div>
-              <div className="rounded-lg border border-border bg-surface-2/70 px-3 py-2.5">
-                <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-muted">Completed</p>
-                <p className="mt-1 font-display text-2xl leading-none text-foreground">{completedSessions.length}</p>
+              <div className="rounded-xl border border-border/80 bg-surface-2/50 px-3 py-2.5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">Completed</p>
+                <p className="mt-1 font-display text-2xl font-semibold leading-none tabular-nums text-foreground">
+                  {completedSessions.length}
+                </p>
                 <p className="mt-1 text-[11px] text-muted">
                   {tasksDoneToday > 0 ? `${tasksDoneToday} tasks done` : "sessions today"}
                 </p>
               </div>
-              <div className="rounded-lg border border-border bg-surface-2/70 px-3 py-2.5">
-                <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-muted">Due today</p>
-                <p className="mt-1 font-display text-2xl leading-none text-foreground">
+              <div className="rounded-xl border border-border/80 bg-surface-2/50 px-3 py-2.5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">Due today</p>
+                <p className="mt-1 font-display text-2xl font-semibold leading-none tabular-nums text-foreground">
                   {tasksDueToday.filter((t) => !t.completed).length}
                 </p>
                 <p className="mt-1 text-[11px] text-muted">open tasks</p>
@@ -318,7 +410,7 @@ export function DashboardView() {
             </div>
 
             {overdueCount > 0 ? (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[13px] text-amber-900 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-200">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-[13px] text-amber-700 dark:text-amber-200">
                 <span>
                   {overdueCount} overdue {overdueCount === 1 ? "task needs" : "tasks need"} a new date.
                 </span>
@@ -331,7 +423,7 @@ export function DashboardView() {
             <div className="grid gap-5 md:grid-cols-2">
               {/* Sessions */}
               <div>
-                <h3 className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">Study sessions</h3>
+                <h3 className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Study sessions</h3>
                 {todaySessions.length === 0 ? (
                   <p className="mt-3 text-[13px] leading-relaxed text-muted">
                     No sessions planned for today.{" "}
@@ -345,9 +437,12 @@ export function DashboardView() {
                     {[...plannedSessions, ...completedSessions].map((session) => {
                       const subject = getSubject(session.subjectId);
                       return (
-                        <li key={session.id} className="flex items-start gap-2.5 rounded-lg border border-border px-3 py-2.5">
+                        <li
+                          key={session.id}
+                          className="flex items-start gap-2.5 rounded-xl border border-border/70 bg-surface-2/30 px-3 py-2.5"
+                        >
                           {session.completed ? (
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500 dark:text-emerald-400" aria-hidden="true" />
                           ) : (
                             <Circle className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
                           )}
@@ -374,7 +469,7 @@ export function DashboardView() {
 
               {/* Deadlines */}
               <div>
-                <h3 className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">Upcoming deadlines</h3>
+                <h3 className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Upcoming deadlines</h3>
                 {upcoming.length === 0 ? (
                   <p className="mt-3 text-[13px] leading-relaxed text-muted">
                     Nothing due soon.{" "}
@@ -389,7 +484,10 @@ export function DashboardView() {
                       const subject = getSubject(task.subjectId);
                       const rel = formatRelativeDay(task.deadline);
                       return (
-                        <li key={task.id} className="group flex items-start gap-2.5 rounded-lg px-1.5 py-2 transition-colors hover:bg-surface-2">
+                        <li
+                          key={task.id}
+                          className="group flex items-start gap-2.5 rounded-xl px-2 py-2 transition-colors hover:bg-surface-2/70"
+                        >
                           <button
                             type="button"
                             onClick={() => toggleTask(task.id)}
@@ -408,7 +506,7 @@ export function DashboardView() {
                               />
                               {subject?.shortName ?? "Subject"}
                               <span aria-hidden="true">·</span>
-                              <span className={cn(rel === "Today" && "font-medium text-rose-600 dark:text-rose-400")}>{rel}</span>
+                              <span className={cn(rel === "Today" && "font-medium text-rose-500 dark:text-rose-400")}>{rel}</span>
                               <span aria-hidden="true">·</span>
                               <span className="inline-flex items-center gap-1">
                                 <span className={cn("inline-block h-1.5 w-1.5 rounded-full", PRIORITY_DOT[task.priority])} aria-hidden="true" />
@@ -427,7 +525,7 @@ export function DashboardView() {
         </Card>
 
         {/* Continue learning */}
-        <Card>
+        <Card className="rounded-2xl lg:col-span-4">
           <CardHeader>
             <div>
               <CardTitle>Continue learning</CardTitle>
@@ -448,7 +546,7 @@ export function DashboardView() {
                 }
               />
             ) : (
-              <ul className="space-y-1">
+              <ul className="space-y-1.5">
                 {continueItems.map((item) => {
                   const Icon = CONTINUE_ICON[item.kind] ?? BookOpen;
                   const subject = getSubject(item.subjectId);
@@ -456,10 +554,10 @@ export function DashboardView() {
                     <li key={item.id}>
                       <Link
                         href={item.href}
-                        className="group flex items-start gap-2.5 rounded-lg px-2 py-2.5 transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="group flex items-start gap-3 rounded-xl border border-transparent px-2 py-2.5 transition-colors hover:border-border/80 hover:bg-surface-2/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <span
-                          className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border bg-surface-2 text-muted transition-colors group-hover:border-accent/40 group-hover:bg-accent-soft group-hover:text-accent"
+                          className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-2 text-muted transition-colors group-hover:border-accent/40 group-hover:bg-accent-soft group-hover:text-accent"
                           style={subject ? { borderLeftColor: subject.color, borderLeftWidth: 3 } : undefined}
                         >
                           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -480,8 +578,8 @@ export function DashboardView() {
       </div>
 
       {/* Academic progress */}
-      <div className="grid gap-5 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
+      <div className="grid gap-5 lg:grid-cols-12">
+        <Card className="rounded-2xl lg:col-span-8">
           <CardHeader>
             <div>
               <CardTitle>Academic progress</CardTitle>
@@ -493,7 +591,7 @@ export function DashboardView() {
           </CardHeader>
           <CardContent>
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-              <div className="flex flex-col items-center gap-3 sm:w-44 sm:shrink-0">
+              <div className="flex flex-col items-center gap-3 rounded-2xl border border-border/80 bg-surface-2/40 px-5 py-5 sm:w-48 sm:shrink-0">
                 <MasteryRing value={overallMastery} label="Overall" />
                 <p className="text-center text-[12px] leading-snug text-muted">
                   {practiceStats.accuracy !== null
@@ -501,7 +599,7 @@ export function DashboardView() {
                     : "No practice accuracy yet"}
                 </p>
               </div>
-              <div className="min-w-0 flex-1 space-y-3">
+              <div className="min-w-0 flex-1 space-y-3.5">
                 {selectedSubjects.length === 0 ? (
                   <p className="text-[13px] text-muted">
                     No subjects selected yet.{" "}
@@ -554,21 +652,21 @@ export function DashboardView() {
 
             {improvements.length > 0 ? (
               <div className="mt-5 border-t border-border pt-4">
-                <h3 className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">
-                  <TrendingUp className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                <h3 className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+                  <TrendingUp className="h-3.5 w-3.5 text-emerald-500 dark:text-emerald-400" aria-hidden="true" />
                   Recent improvement
                 </h3>
                 <div className="mt-2.5 flex flex-wrap gap-2">
                   {improvements.map((item) => (
                     <span
                       key={item.topic.id}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-2/70 px-2.5 py-1.5 text-[12px]"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-2/60 px-3 py-1.5 text-[12px]"
                     >
                       <span className="font-medium text-foreground">{item.topic.title}</span>
                       <span className="text-muted">
                         {item.from}% → {item.to}%
                       </span>
-                      <span className="font-semibold text-emerald-600 dark:text-emerald-400">+{item.delta}</span>
+                      <span className="font-semibold text-emerald-500 dark:text-emerald-400">+{item.delta}</span>
                     </span>
                   ))}
                 </div>
@@ -578,7 +676,7 @@ export function DashboardView() {
         </Card>
 
         {/* Needs attention */}
-        <Card>
+        <Card className="rounded-2xl lg:col-span-4">
           <CardHeader>
             <div>
               <CardTitle>Needs attention</CardTitle>
@@ -598,7 +696,7 @@ export function DashboardView() {
                 {weakTopics.map((item) => {
                   const subject = getSubject(item.subjectId);
                   return (
-                    <li key={item.topic.id}>
+                    <li key={item.topic.id} className="rounded-xl border border-border/70 bg-surface-2/30 p-3">
                       <div className="flex items-center justify-between gap-2 text-[13px]">
                         <span className="truncate font-medium text-foreground">
                           {item.topic.code ? `${item.topic.code} · ` : ""}
@@ -610,11 +708,11 @@ export function DashboardView() {
                       <ProgressBar
                         value={item.mastery}
                         size="sm"
-                        className="mt-1.5"
+                        className="mt-2"
                         indicatorClassName="bg-amber-500"
                         label={`${item.topic.title} mastery`}
                       />
-                      <div className="mt-2 flex gap-2">
+                      <div className="mt-2.5 flex gap-2">
                         <Link
                           href={`/learn?tool=tutor&subject=${item.subjectId}&topic=${item.topic.id}`}
                           className={buttonStyles({ variant: "secondary", size: "sm" })}

@@ -12,7 +12,7 @@ import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const inputClass =
-  "w-full rounded-lg border border-border bg-surface px-3 text-sm text-foreground placeholder:text-muted/70 rev-shadow outline-none transition-[border-color,box-shadow] focus:border-accent focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50";
+  "w-full rounded-xl border border-border bg-surface-2/60 px-3.5 text-sm text-foreground placeholder:text-muted/70 outline-none transition-[border-color,box-shadow,background-color] focus:border-accent/70 focus:bg-surface focus:ring-4 focus:ring-accent/10 disabled:cursor-not-allowed disabled:opacity-50";
 
 export function Label({ className, ...props }: LabelHTMLAttributes<HTMLLabelElement>) {
   return <label className={cn("block text-[13px] font-medium text-foreground", className)} {...props} />;
@@ -101,7 +101,9 @@ export function Switch({
       onClick={() => onChange(!checked)}
       className={cn(
         "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-        checked ? "border-accent bg-accent" : "border-border-strong bg-surface-2",
+        checked
+          ? "border-accent/60 bg-accent shadow-[0_0_16px_-4px_var(--accent)]"
+          : "border-border-strong bg-surface-2",
       )}
     >
       <span
@@ -147,7 +149,7 @@ export function Segmented<T extends string>({
     <div
       role="group"
       className={cn(
-        "inline-flex w-full flex-wrap gap-1 rounded-lg border border-border bg-surface-2 p-1",
+        "inline-flex w-full flex-wrap gap-1 rounded-xl border border-border bg-surface-2/70 p-1",
         className,
       )}
     >
@@ -160,9 +162,11 @@ export function Segmented<T extends string>({
             aria-pressed={active}
             onClick={() => onChange(option.value)}
             className={cn(
-              "flex-1 whitespace-nowrap rounded-md px-3 font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "flex-1 whitespace-nowrap rounded-lg px-3 font-medium transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               size === "sm" ? "py-1 text-xs" : "py-1.5 text-[13px]",
-              active ? "bg-surface text-foreground rev-shadow" : "text-muted hover:text-foreground",
+              active
+                ? "bg-accent-soft text-accent ring-1 ring-accent/25"
+                : "text-muted hover:text-foreground",
             )}
           >
             {option.label}

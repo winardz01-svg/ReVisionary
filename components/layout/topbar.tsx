@@ -51,7 +51,7 @@ export function Topbar({
   };
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border bg-surface/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border/60 bg-background/60 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
       <div className="flex min-w-0 items-center gap-3">
         <Button
           variant="ghost"
@@ -63,10 +63,10 @@ export function Topbar({
           <Menu className="h-5 w-5" />
         </Button>
         <div className="min-w-0">
-          <p className="hidden text-[10px] font-semibold uppercase tracking-[0.12em] text-muted sm:block">
+          <p className="hidden text-[10px] font-semibold uppercase tracking-[0.16em] text-accent/90 sm:block">
             {section ?? "Workspace"}
           </p>
-          <h1 className="truncate font-display text-[19px] leading-tight tracking-tight text-foreground">
+          <h1 className="truncate font-display text-[19px] font-semibold leading-tight tracking-tight text-foreground">
             {title}
           </h1>
         </div>
@@ -77,12 +77,12 @@ export function Topbar({
         <button
           type="button"
           onClick={onOpenSearch}
-          className="flex h-9 items-center gap-2 rounded-lg border border-border bg-surface-2/70 px-2.5 text-[13px] text-muted transition-colors hover:border-border-strong hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:w-56"
+          className="flex h-9 items-center gap-2 rounded-xl border border-border bg-surface-2/50 px-2.5 text-[13px] text-muted transition-colors hover:border-accent/40 hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:w-60"
           aria-label="Open search"
         >
           <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span className="hidden flex-1 text-left sm:inline">Search…</span>
-          <kbd className="hidden rounded border border-border bg-surface px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted sm:inline">
+          <span className="hidden flex-1 text-left sm:inline">Search your workspace…</span>
+          <kbd className="hidden rounded-md border border-border bg-surface px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted sm:inline">
             Ctrl K
           </kbd>
         </button>
@@ -109,14 +109,17 @@ export function Topbar({
             >
               <Bell className="h-[18px] w-[18px]" />
               {unreadCount > 0 ? (
-                <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-accent ring-2 ring-surface" aria-hidden="true" />
+                <span
+                  className="absolute right-2 top-2 h-2 w-2 rounded-full bg-accent shadow-[0_0_8px_var(--accent)] ring-2 ring-background"
+                  aria-hidden="true"
+                />
               ) : null}
             </Button>
           </Tooltip>
           {notificationsOpen ? (
-            <DropdownPanel className="w-[min(20rem,calc(100vw-2rem))]">
+            <DropdownPanel className="w-[min(21rem,calc(100vw-2rem))]">
               <div className="flex items-center justify-between px-2.5 py-2">
-                <p className="text-sm font-semibold text-foreground">Notifications</p>
+                <p className="font-display text-sm font-semibold text-foreground">Notifications</p>
                 {unreadCount > 0 ? (
                   <button
                     type="button"
@@ -137,14 +140,14 @@ export function Topbar({
                       type="button"
                       onClick={() => openNotification(n.id, n.href)}
                       className={cn(
-                        "flex w-full items-start gap-2.5 rounded-lg px-2.5 py-2.5 text-left transition-colors hover:bg-surface-2 cursor-pointer",
-                        !n.read && "bg-accent-soft/40",
+                        "flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2.5 text-left transition-colors hover:bg-surface-2 cursor-pointer",
+                        !n.read && "bg-accent-soft/50",
                       )}
                     >
                       <span
                         className={cn(
                           "mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full",
-                          n.read ? "bg-border-strong" : "bg-accent",
+                          n.read ? "bg-border-strong" : "bg-accent shadow-[0_0_8px_var(--accent)]",
                         )}
                         aria-hidden="true"
                       />
@@ -171,9 +174,9 @@ export function Topbar({
             }}
             aria-label="Open profile menu"
             aria-expanded={profileOpen}
-            className="flex items-center gap-2 rounded-lg p-1 pr-1.5 transition-colors hover:bg-surface-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex items-center gap-2 rounded-xl p-1 pr-1.5 transition-colors hover:bg-surface-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-accent-soft text-[12px] font-semibold text-accent">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[linear-gradient(140deg,rgba(34,211,238,0.28),rgba(99,102,241,0.35))] text-[12px] font-semibold text-foreground ring-1 ring-inset ring-white/15">
               {initials(data.profile.name)}
             </span>
             <span className="hidden text-left md:block">
@@ -197,7 +200,7 @@ export function Topbar({
               <Link
                 href="/settings"
                 onClick={() => setProfileOpen(false)}
-                className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-foreground transition-colors hover:bg-surface-2"
+                className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm text-foreground transition-colors hover:bg-surface-2"
               >
                 <User className="h-4 w-4 text-muted" aria-hidden="true" />
                 Profile and subjects
@@ -205,7 +208,7 @@ export function Topbar({
               <Link
                 href="/settings#subjects"
                 onClick={() => setProfileOpen(false)}
-                className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-foreground transition-colors hover:bg-surface-2"
+                className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm text-foreground transition-colors hover:bg-surface-2"
               >
                 <Settings className="h-4 w-4 text-muted" aria-hidden="true" />
                 Subject selection
@@ -213,7 +216,7 @@ export function Topbar({
               <Link
                 href="/progress#reflection"
                 onClick={() => setProfileOpen(false)}
-                className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-foreground transition-colors hover:bg-surface-2"
+                className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm text-foreground transition-colors hover:bg-surface-2"
               >
                 <HeartPulse className="h-4 w-4 text-muted" aria-hidden="true" />
                 Study reflection

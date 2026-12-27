@@ -148,7 +148,7 @@ export function DashboardView() {
     {
       href: "/practice?view=library",
       label: "Question bank",
-      description: "Browse the library",
+      description: "Browse library",
       icon: BookOpen,
     },
     {
@@ -200,18 +200,6 @@ export function DashboardView() {
     <div className="space-y-5">
       {/* Welcome + next activity */}
       <section className="rev-card relative overflow-hidden rounded-2xl p-5 sm:p-6">
-        <div
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[52%] rev-grid-bg opacity-60 [mask-image:linear-gradient(to_left,black,transparent)] lg:block"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-iris/20 blur-3xl"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -left-20 -bottom-32 h-64 w-64 rounded-full bg-accent/10 blur-3xl"
-          aria-hidden="true"
-        />
 
         <div className="relative grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-center">
           <div>
@@ -255,13 +243,13 @@ export function DashboardView() {
           </div>
 
           {/* Next up */}
-          <div className="relative overflow-hidden rounded-2xl border border-accent/25 bg-[linear-gradient(140deg,color-mix(in_srgb,var(--accent)_16%,transparent),color-mix(in_srgb,var(--iris)_16%,transparent))] p-4 backdrop-blur-sm">
+          <div className="relative overflow-hidden rounded-2xl border border-accent/25 bg-surface-2/70 p-4">
             <div
-              className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full border border-accent/20"
+              className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full border border-accent/15"
               aria-hidden="true"
             />
-            <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_var(--accent)]" aria-hidden="true" />
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
               Next study activity
             </p>
             {nextSession ? (
@@ -362,7 +350,7 @@ export function DashboardView() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[13px] font-semibold text-foreground">{action.label}</span>
-                  <span className="mt-0.5 hidden truncate text-[11px] text-muted sm:block">{action.description}</span>
+                  <span className="mt-0.5 hidden truncate text-[12px] text-muted sm:block">{action.description}</span>
                 </span>
               </Link>
             );
@@ -385,27 +373,27 @@ export function DashboardView() {
           <CardContent className="space-y-4">
             <div className="grid grid-cols-3 gap-2.5">
               <div className="rounded-xl border border-border/80 bg-surface-2/50 px-3 py-2.5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">Planned</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">Planned</p>
                 <p className="mt-1 font-display text-2xl font-semibold leading-none tabular-nums text-foreground">
                   {plannedSessions.length}
                 </p>
-                <p className="mt-1 text-[11px] text-muted">sessions left</p>
+                <p className="mt-1 text-[12px] text-muted">sessions left</p>
               </div>
               <div className="rounded-xl border border-border/80 bg-surface-2/50 px-3 py-2.5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">Completed</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">Completed</p>
                 <p className="mt-1 font-display text-2xl font-semibold leading-none tabular-nums text-foreground">
                   {completedSessions.length}
                 </p>
-                <p className="mt-1 text-[11px] text-muted">
-                  {tasksDoneToday > 0 ? `${tasksDoneToday} tasks done` : "sessions today"}
+                <p className="mt-1 text-[12px] text-muted">
+                  {tasksDoneToday > 0 ? `${tasksDoneToday} ${tasksDoneToday === 1 ? "task" : "tasks"} done` : "sessions today"}
                 </p>
               </div>
               <div className="rounded-xl border border-border/80 bg-surface-2/50 px-3 py-2.5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">Due today</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">Due today</p>
                 <p className="mt-1 font-display text-2xl font-semibold leading-none tabular-nums text-foreground">
                   {tasksDueToday.filter((t) => !t.completed).length}
                 </p>
-                <p className="mt-1 text-[11px] text-muted">open tasks</p>
+                <p className="mt-1 text-[12px] text-muted">open tasks</p>
               </div>
             </div>
 
@@ -423,7 +411,7 @@ export function DashboardView() {
             <div className="grid gap-5 md:grid-cols-2">
               {/* Sessions */}
               <div>
-                <h3 className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Study sessions</h3>
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Study sessions</h3>
                 {todaySessions.length === 0 ? (
                   <p className="mt-3 text-[13px] leading-relaxed text-muted">
                     No sessions planned for today.{" "}
@@ -469,7 +457,7 @@ export function DashboardView() {
 
               {/* Deadlines */}
               <div>
-                <h3 className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Upcoming deadlines</h3>
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Upcoming deadlines</h3>
                 {upcoming.length === 0 ? (
                   <p className="mt-3 text-[13px] leading-relaxed text-muted">
                     Nothing due soon.{" "}
@@ -566,7 +554,7 @@ export function DashboardView() {
                           <span className="block truncate text-[13px] font-medium text-foreground">{item.title}</span>
                           <span className="mt-0.5 block truncate text-[12px] text-muted">{item.subtitle}</span>
                         </span>
-                        <span className="mt-0.5 shrink-0 text-[11px] text-muted">{formatRelativeTime(item.at)}</span>
+                        <span className="mt-0.5 shrink-0 text-[12px] text-muted">{formatRelativeTime(item.at)}</span>
                       </Link>
                     </li>
                   );
@@ -640,7 +628,7 @@ export function DashboardView() {
                             mastery !== null && mastery < 50 && "bg-amber-500",
                           )}
                         />
-                        <p className="mt-1 text-[11px] text-muted">
+                        <p className="mt-1 text-[12px] text-muted">
                           {topicCount} {topicCount === 1 ? "topic" : "topics"} in the demo syllabus
                         </p>
                       </div>
@@ -652,7 +640,7 @@ export function DashboardView() {
 
             {improvements.length > 0 ? (
               <div className="mt-5 border-t border-border pt-4">
-                <h3 className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+                <h3 className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
                   <TrendingUp className="h-3.5 w-3.5 text-emerald-500 dark:text-emerald-400" aria-hidden="true" />
                   Recent improvement
                 </h3>

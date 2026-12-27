@@ -102,7 +102,7 @@ export function Switch({
       className={cn(
         "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         checked
-          ? "border-accent/60 bg-accent shadow-[0_0_16px_-4px_var(--accent)]"
+          ? "border-accent/60 bg-accent"
           : "border-border-strong bg-surface-2",
       )}
     >

@@ -27,7 +27,7 @@ export function ProgressBar({ value, className, indicatorClassName, size = "md",
     >
       <div
         className={cn(
-          "h-full rounded-full bg-accent shadow-[0_0_12px_-2px_var(--accent)] transition-[width] duration-700 ease-out",
+          "h-full rounded-full bg-accent transition-[width] duration-700 ease-out",
           indicatorClassName,
         )}
         style={{ width: `${clamped}%` }}

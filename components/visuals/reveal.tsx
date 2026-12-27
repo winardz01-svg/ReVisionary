@@ -1,11 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import type { CSSProperties, ReactNode } from "react";
 
 /**
- * Scroll-triggered reveal. Content fades and lifts into place once when it
- * enters the viewport. Reduced-motion users see it immediately (CSS fallback).
+ * Scroll reveal driven by CSS `animation-timeline: view()`.
+ *
+ * Content is visible by default. Only its position moves as it enters the
+ * viewport, so text is never hidden at rest, by JavaScript, or when the
+ * browser does not support scroll-driven animations. Reduced-motion users
+ * see the final layout with no motion.
  */
 export function Reveal({
   children,
@@ -16,35 +20,11 @@ export function Reveal({
   className?: string;
   delay?: number;
 }) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setVisible(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
+  const style = delay
+    ? ({ "--reveal-offset": `${Math.min(delay, 240)}ms` } as CSSProperties)
+    : undefined;
   return (
-    <div
-      ref={ref}
-      className={cn("rev-reveal", visible && "is-visible", className)}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
-    >
+    <div className={cn("rev-reveal", className)} style={style}>
       {children}
     </div>
   );

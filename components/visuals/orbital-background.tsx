@@ -355,9 +355,13 @@ export function OrbitalBackground({ className }: { className?: string }) {
           renderer.setSize(width, height, false);
           camera.aspect = width / Math.max(height, 1);
           camera.updateProjectionMatrix();
+          // On desktop the orbital field frames the product window: rings larger
+          // than the window arc above, below and beside it. On mobile the field
+          // sits behind the lower half of the hero so copy stays clear.
           const wide = width >= 1024;
-          root.position.x = wide ? 1.9 : 0;
-          root.position.y = wide ? 0.05 : -0.1;
+          root.position.x = wide ? 1.85 : 0;
+          root.position.y = wide ? 0.18 : -0.5;
+          root.scale.setScalar(wide ? 1.38 : 0.92);
         };
 
         const renderFrame = (t: number, dt: number) => {

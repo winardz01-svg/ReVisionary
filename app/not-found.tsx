@@ -6,14 +6,6 @@ import { LogoMark } from "@/components/ui/logo";
 export default function NotFound() {
   return (
     <div className="rev-ambient relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-16">
-      <div
-        className="rev-grid-bg pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-[120px]"
-        aria-hidden="true"
-      />
       <div className="rev-card relative w-full max-w-md rounded-2xl p-8 text-center">
         <div className="flex justify-center">
           <LogoMark className="h-11 w-11 rounded-2xl" />

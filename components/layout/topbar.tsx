@@ -63,7 +63,7 @@ export function Topbar({
           <Menu className="h-5 w-5" />
         </Button>
         <div className="min-w-0">
-          <p className="hidden text-[10px] font-semibold uppercase tracking-[0.16em] text-accent/90 sm:block">
+          <p className="hidden text-[11px] font-semibold uppercase tracking-[0.14em] text-accent sm:block">
             {section ?? "Workspace"}
           </p>
           <h1 className="truncate font-display text-[19px] font-semibold leading-tight tracking-tight text-foreground">
@@ -82,7 +82,7 @@ export function Topbar({
         >
           <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="hidden flex-1 text-left sm:inline">Search your workspace…</span>
-          <kbd className="hidden rounded-md border border-border bg-surface px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted sm:inline">
+          <kbd className="hidden rounded-md border border-border bg-surface px-1.5 py-0.5 font-sans text-[11px] font-medium text-muted sm:inline">
             Ctrl K
           </kbd>
         </button>
@@ -110,7 +110,7 @@ export function Topbar({
               <Bell className="h-[18px] w-[18px]" />
               {unreadCount > 0 ? (
                 <span
-                  className="absolute right-2 top-2 h-2 w-2 rounded-full bg-accent shadow-[0_0_8px_var(--accent)] ring-2 ring-background"
+                  className="absolute right-2 top-2 h-2 w-2 rounded-full bg-accent ring-2 ring-background"
                   aria-hidden="true"
                 />
               ) : null}
@@ -147,7 +147,7 @@ export function Topbar({
                       <span
                         className={cn(
                           "mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full",
-                          n.read ? "bg-border-strong" : "bg-accent shadow-[0_0_8px_var(--accent)]",
+                          n.read ? "bg-border-strong" : "bg-accent",
                         )}
                         aria-hidden="true"
                       />
@@ -176,7 +176,7 @@ export function Topbar({
             aria-expanded={profileOpen}
             className="flex items-center gap-2 rounded-xl p-1 pr-1.5 transition-colors hover:bg-surface-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[linear-gradient(140deg,rgba(34,211,238,0.28),rgba(99,102,241,0.35))] text-[12px] font-semibold text-foreground ring-1 ring-inset ring-white/15">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-3 text-[12px] font-semibold text-foreground ring-1 ring-inset ring-border-strong">
               {initials(data.profile.name)}
             </span>
             <span className="hidden text-left md:block">

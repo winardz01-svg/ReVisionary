@@ -9,7 +9,7 @@ const BASE =
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    "rev-sheen bg-accent font-semibold text-accent-foreground shadow-[0_1px_0_rgba(255,255,255,0.35)_inset,0_10px_30px_-10px_color-mix(in_srgb,var(--accent)_65%,transparent)] hover:bg-accent-hover hover:shadow-[0_1px_0_rgba(255,255,255,0.4)_inset,0_14px_36px_-10px_color-mix(in_srgb,var(--accent)_80%,transparent)]",
+    "rev-sheen bg-accent font-semibold text-accent-foreground shadow-[0_1px_0_rgba(255,255,255,0.35)_inset,0_8px_18px_-10px_rgba(0,0,0,0.65)] hover:bg-accent-hover hover:shadow-[0_1px_0_rgba(255,255,255,0.4)_inset,0_12px_24px_-12px_rgba(0,0,0,0.75)]",
   secondary:
     "border border-border-strong/70 bg-surface/70 text-foreground backdrop-blur-md hover:border-accent/45 hover:bg-surface-2 hover:text-foreground",
   ghost: "text-muted hover:bg-surface-2 hover:text-foreground",

@@ -7,7 +7,7 @@ export function LogoMark({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(140deg,#67e8f9_0%,#22d3ee_42%,#6366f1_115%)] text-[#04121c] shadow-[0_0_26px_-6px_rgba(34,211,238,0.65),inset_0_1px_0_rgba(255,255,255,0.5)]",
+        "relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(140deg,#67e8f9_0%,#22d3ee_46%,#4f7df5_118%)] text-[#04121c] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_6px_14px_-8px_rgba(0,0,0,0.7)]",
         className,
       )}
       aria-hidden="true"
@@ -39,7 +39,7 @@ export function Logo({
         <span className="flex flex-col leading-none">
           <span className="font-display text-[19px] font-semibold tracking-tight text-foreground">Revisionary</span>
           {subtitle ? (
-            <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.16em] text-muted">{subtitle}</span>
+            <span className="mt-1 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">{subtitle}</span>
           ) : null}
         </span>
       ) : null}

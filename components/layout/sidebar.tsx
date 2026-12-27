@@ -36,10 +36,6 @@ export function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile
           collapsed ? "w-[76px]" : "w-[260px]",
         )}
       >
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-accent/10 to-transparent"
-          aria-hidden="true"
-        />
         <SidebarContent collapsed={collapsed} onToggleCollapse={onToggleCollapse} />
       </aside>
     </>
@@ -80,13 +76,13 @@ function SidebarContent({
           "relative flex items-center gap-2.5 rounded-xl text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
           collapsed ? "h-10 w-10 justify-center" : "px-3 py-2.5",
           active
-            ? "bg-accent-soft font-medium text-accent shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_28%,transparent),0_0_26px_-12px_var(--accent)]"
+            ? "bg-accent-soft font-medium text-accent ring-1 ring-inset ring-accent/25"
             : "text-muted hover:bg-surface-2/80 hover:text-foreground",
         )}
       >
         {active ? (
           <span
-            className="absolute -left-3 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-accent shadow-[0_0_10px_var(--accent)]"
+            className="absolute -left-3 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-accent"
             aria-hidden="true"
           />
         ) : null}
@@ -149,13 +145,13 @@ function SidebarContent({
       <nav className="flex flex-1 flex-col gap-5 overflow-y-auto rev-scroll px-3 py-4" aria-label="Main navigation">
         <div className={cn("flex flex-col gap-1", collapsed && "items-center")}>
           {!collapsed ? (
-            <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted/80">Workspace</p>
+            <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Workspace</p>
           ) : null}
           {workspace.map(renderLink)}
         </div>
         <div className={cn("flex flex-col gap-1", collapsed && "items-center")}>
           {!collapsed ? (
-            <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted/80">Account</p>
+            <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Account</p>
           ) : null}
           {account.map(renderLink)}
         </div>
@@ -186,7 +182,7 @@ function SidebarContent({
               </span>
             </div>
             <ProgressBar value={goalPct} size="sm" className="mt-2.5" label="Daily study goal progress" />
-            <p className="mt-2 text-[11px] text-muted">
+            <p className="mt-2 text-[12px] text-muted">
               {goalPct >= 100 ? "Goal reached. Good work." : `${goalPct}% of your daily study goal.`}
             </p>
           </div>
@@ -194,12 +190,12 @@ function SidebarContent({
 
         {!collapsed ? (
           <div className="mt-3 flex items-center gap-2.5 px-1">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(140deg,rgba(34,211,238,0.28),rgba(99,102,241,0.35))] text-[12px] font-semibold text-foreground ring-1 ring-inset ring-white/15">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-3 text-[12px] font-semibold text-foreground ring-1 ring-inset ring-border-strong">
               {initials(data.profile.name)}
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-[13px] font-medium text-foreground">{data.profile.name}</p>
-              <p className="truncate text-[11px] text-muted">
+              <p className="truncate text-[12px] text-muted">
                 {data.profile.academicLevel} · Demo workspace
               </p>
             </div>

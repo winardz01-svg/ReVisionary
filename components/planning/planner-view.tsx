@@ -376,7 +376,7 @@ export function PlannerView() {
                                 >
                                   {task.title}
                                 </span>
-                                <span className="mt-0.5 flex items-center gap-1 text-[10px] text-muted">
+                                <span className="mt-0.5 flex items-center gap-1 text-[11px] text-muted">
                                   <span className={cn("h-1.5 w-1.5 rounded-full", PRIORITY_DOT[task.priority])} aria-hidden="true" />
                                   {formatMinutes(task.durationMins)}
                                   {task.completed ? " · Done" : ""}
@@ -386,7 +386,7 @@ export function PlannerView() {
                           })}
                         </div>
                         {studied > 0 ? (
-                          <p className="mt-1.5 px-1 text-[10px] text-muted">{formatMinutes(studied)} studied</p>
+                          <p className="mt-1.5 px-1 text-[11px] text-muted">{formatMinutes(studied)} studied</p>
                         ) : null}
                         <button
                           type="button"

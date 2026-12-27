@@ -69,7 +69,6 @@ const BENTO_FEATURES: {
   description: string;
   span: string;
   points?: string[];
-  accent?: string;
 }[] = [
   {
     icon: Sparkles,
@@ -78,7 +77,6 @@ const BENTO_FEATURES: {
       "Seven focused tools in one place. Pick a subject and topic, then learn step by step with a tutor, summaries, quizzes, analogies, mind maps, gap diagnosis and multi-perspective council views.",
     span: "lg:col-span-2",
     points: ["Tutor for any selected subject", "Summaries with key terms", "Quizzes you configure", "Analogies with limits"],
-    accent: "from-cyan-400/25 to-indigo-500/20",
   },
   {
     icon: SquarePen,
@@ -86,7 +84,6 @@ const BENTO_FEATURES: {
     description:
       "A searchable question library. Filter by subject, level, topic, paper, type and difficulty, write full answers and save questions for later.",
     span: "lg:col-span-1",
-    accent: "from-sky-400/25 to-cyan-500/10",
   },
   {
     icon: CheckCircle2,
@@ -94,7 +91,6 @@ const BENTO_FEATURES: {
     description:
       "Reveal the mark scheme after you attempt a question, self-mark point by point, and request formative AI examiner feedback when connected.",
     span: "lg:col-span-1",
-    accent: "from-emerald-400/20 to-cyan-500/10",
   },
   {
     icon: Network,
@@ -102,7 +98,6 @@ const BENTO_FEATURES: {
     description:
       "Build editable visual maps for a topic, and use simple comparisons to make abstract ideas click.",
     span: "lg:col-span-1",
-    accent: "from-indigo-400/25 to-fuchsia-500/10",
   },
   {
     icon: CalendarDays,
@@ -110,7 +105,6 @@ const BENTO_FEATURES: {
     description:
       "Plan tasks by subject and deadline, see your week at a glance, then track mastery, accuracy and study time from your own activity.",
     span: "lg:col-span-1",
-    accent: "from-violet-400/25 to-cyan-500/10",
   },
 ];
 
@@ -158,11 +152,11 @@ function WindowFrame({
     <div className={`rev-window w-full min-w-0 overflow-hidden ${className ?? ""}`}>
       <div className="flex items-center gap-2 border-b border-white/[0.07] bg-white/[0.03] px-4 py-2.5">
         <span className="flex gap-1.5" aria-hidden="true">
-          <span className="h-2.5 w-2.5 rounded-full bg-cyan-400/80" />
-          <span className="h-2.5 w-2.5 rounded-full bg-indigo-400/80" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/10" />
         </span>
-        <span className="mx-auto flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[10px] font-medium text-slate-400">
+        <span className="mx-auto flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[12px] font-medium text-slate-400">
           <Lock className="h-2.5 w-2.5" aria-hidden="true" />
           {label}
         </span>
@@ -188,7 +182,7 @@ function HeroPreview() {
     <WindowFrame label="revisionary.app/dashboard">
       <div className="flex h-[400px] bg-[#070c18] sm:h-[440px]">
         {/* Mini sidebar */}
-        <div className="hidden w-36 shrink-0 flex-col border-r border-white/[0.07] bg-white/[0.02] p-3 sm:flex">
+        <div className="hidden w-[172px] shrink-0 flex-col border-r border-white/[0.07] bg-white/[0.02] p-3 sm:flex">
           <div className="flex items-center gap-1.5 px-1">
             <LogoMark className="h-6 w-6 rounded-lg" />
             <span className="font-display text-[14px] font-semibold tracking-tight text-white">Revisionary</span>
@@ -201,8 +195,8 @@ function HeroPreview() {
                   key={item.label}
                   className={
                     item.active
-                      ? "flex items-center gap-2 rounded-lg bg-cyan-400/10 px-2 py-1.5 text-[11px] font-medium text-cyan-300 ring-1 ring-inset ring-cyan-400/20"
-                      : "flex items-center gap-2 rounded-lg px-2 py-1.5 text-[11px] text-slate-500"
+                      ? "flex items-center gap-2 rounded-lg bg-cyan-400/10 px-2 py-1.5 text-[12px] font-medium text-cyan-300 ring-1 ring-inset ring-cyan-400/20"
+                      : "flex items-center gap-2 rounded-lg px-2 py-1.5 text-[12px] text-slate-400"
                   }
                 >
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -212,12 +206,12 @@ function HeroPreview() {
             })}
           </div>
           <div className="mt-auto rounded-lg border border-white/10 bg-white/[0.03] p-2.5">
-            <div className="flex items-center justify-between text-[10px] font-medium text-slate-200">
+            <div className="flex items-center justify-between gap-1 whitespace-nowrap text-[11px] font-medium text-slate-200">
               <span>Today&apos;s goal</span>
               <span className="tabular-nums text-slate-400">50m / 90m</span>
             </div>
             <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10">
-              <div className="h-full w-[56%] rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400" />
+              <div className="h-full w-[56%] rounded-full bg-cyan-400" />
             </div>
           </div>
         </div>
@@ -226,12 +220,12 @@ function HeroPreview() {
         <div className="min-w-0 flex-1 space-y-3 overflow-hidden p-4">
           <div className="flex items-end justify-between gap-2">
             <div>
-              <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-cyan-400/80">Demo workspace · DP2</p>
-              <p className="mt-0.5 font-display text-xl font-semibold leading-tight tracking-tight text-white">
+              <p className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.12em] text-cyan-300">Demo workspace · DP2</p>
+              <p className="mt-0.5 whitespace-nowrap font-display text-lg font-semibold leading-tight tracking-tight text-white sm:text-xl">
                 Good afternoon, Alex.
               </p>
             </div>
-            <span className="hidden rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2 py-0.5 text-[9px] font-medium text-emerald-300 sm:inline">
+            <span className="whitespace-nowrap rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2 py-0.5 text-[12px] font-medium text-emerald-300 sm:inline">
               May 2027 · 156 days
             </span>
           </div>
@@ -243,7 +237,7 @@ function HeroPreview() {
               { label: "Accuracy", value: "75%" },
             ].map((stat) => (
               <div key={stat.label} className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-2.5">
-                <p className="text-[9px] font-semibold uppercase tracking-[0.1em] text-slate-500">{stat.label}</p>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-slate-400">{stat.label}</p>
                 <p className="mt-1 font-display text-lg font-semibold leading-none text-white">{stat.value}</p>
               </div>
             ))}
@@ -251,11 +245,11 @@ function HeroPreview() {
 
           <div className="grid grid-cols-2 gap-2.5">
             <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-500">Subject progress</p>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-slate-400">Subject progress</p>
               <ul className="mt-2.5 space-y-2">
                 {subjects.map((s) => (
                   <li key={s.name}>
-                    <div className="flex items-center justify-between text-[10px]">
+                    <div className="flex items-center justify-between text-[12px]">
                       <span className="flex items-center gap-1.5 font-medium text-slate-200">
                         <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: s.color }} />
                         {s.name}
@@ -273,13 +267,13 @@ function HeroPreview() {
               </ul>
             </div>
             <div className="space-y-2.5">
-              <div className="rounded-xl border border-cyan-400/25 bg-[linear-gradient(140deg,rgba(34,211,238,0.18),rgba(99,102,241,0.16))] p-3">
-                <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-cyan-200/90">
+              <div className="rounded-xl border border-cyan-400/25 bg-[#0b2233] p-3">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-cyan-200/90">
                   Next study activity
                 </p>
                 <p className="mt-1 text-[12px] font-semibold leading-snug text-white">Review membrane transport</p>
-                <p className="mt-0.5 text-[10px] text-slate-300">Biology · 45 min</p>
-                <span className="mt-2 inline-flex items-center gap-1 rounded-lg bg-cyan-300 px-2 py-1 text-[10px] font-semibold text-[#04131c]">
+                <p className="mt-0.5 text-[12px] text-slate-300">Biology · 45 min</p>
+                <span className="mt-2 inline-flex items-center gap-1 rounded-lg bg-cyan-300 px-2 py-1 text-[12px] font-semibold text-[#04131c]">
                   Start session
                 </span>
               </div>
@@ -288,8 +282,8 @@ function HeroPreview() {
                   <li key={d.title} className="flex items-start gap-2 rounded-lg border border-white/[0.07] bg-white/[0.02] px-2 py-1.5">
                     <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: d.color }} />
                     <span className="min-w-0">
-                      <span className="block truncate text-[10px] font-medium text-slate-200">{d.title}</span>
-                      <span className="block text-[9px] text-slate-500">{d.meta}</span>
+                      <span className="block truncate text-[12px] font-medium text-slate-200">{d.title}</span>
+                      <span className="block text-[12px] text-slate-400">{d.meta}</span>
                     </span>
                   </li>
                 ))}
@@ -307,7 +301,7 @@ function LearnPreview() {
     <WindowFrame label="revisionary.app/learn">
       <div className="flex h-[330px] bg-[#070c18] sm:h-[360px]">
         <div className="hidden w-36 shrink-0 flex-col gap-0.5 border-r border-white/[0.07] bg-white/[0.02] p-3 sm:flex">
-          <p className="px-1.5 pb-1.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+          <p className="px-1.5 pb-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-400">
             Learning tools
           </p>
           {LEARN_TOOLS.map((tool, index) => {
@@ -317,8 +311,8 @@ function LearnPreview() {
                 key={tool.label}
                 className={
                   index === 0
-                    ? "flex items-center gap-2 rounded-lg bg-cyan-400/10 px-2 py-2 text-[11px] font-medium text-cyan-300 ring-1 ring-inset ring-cyan-400/20"
-                    : "flex items-center gap-2 rounded-lg px-2 py-2 text-[11px] text-slate-500"
+                    ? "flex items-center gap-2 rounded-lg bg-cyan-400/10 px-2 py-2 text-[12px] font-medium text-cyan-300 ring-1 ring-inset ring-cyan-400/20"
+                    : "flex items-center gap-2 rounded-lg px-2 py-2 text-[12px] text-slate-400"
                 }
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -332,24 +326,24 @@ function LearnPreview() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="text-[12px] font-semibold text-white">AI Tutor</p>
-              <p className="text-[10px] text-slate-500">Biology · Cell biology</p>
+              <p className="text-[12px] text-slate-400">Biology · Cell biology</p>
             </div>
             <Badge variant="warning">AI not connected</Badge>
           </div>
 
           <div className="mt-3 flex-1 space-y-2.5 overflow-hidden">
-            <div className="ml-auto max-w-[85%] rounded-xl rounded-br-sm bg-[linear-gradient(135deg,#67e8f9,#22d3ee)] px-3 py-2 text-[11px] font-medium leading-snug text-[#04131c]">
+            <div className="ml-auto max-w-[85%] rounded-xl rounded-br-sm bg-cyan-300 px-3 py-2 text-[12px] font-medium leading-snug text-[#04131c]">
               Explain the fluid mosaic model and give me an example.
             </div>
             <div className="flex items-start gap-2 rounded-xl border border-dashed border-amber-400/30 bg-amber-400/[0.06] px-3 py-2.5">
               <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" aria-hidden="true" />
-              <p className="text-[11px] leading-snug text-slate-300">
+              <p className="text-[12px] leading-snug text-slate-300">
                 <span className="font-semibold text-slate-100">Setup needed.</span> Add{" "}
-                <code className="rounded bg-white/10 px-1 font-mono text-[10px] text-cyan-200">OPENROUTER_API_KEY</code>{" "}
+                <code className="rounded bg-white/10 px-1 font-mono text-[12px] text-cyan-200">OPENROUTER_API_KEY</code>{" "}
                 on the server to enable tutor replies. Your question is saved, and no placeholder answer is shown.
               </p>
             </div>
-            <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] px-3 py-2.5 text-[11px] text-slate-400">
+            <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] px-3 py-2.5 text-[12px] text-slate-400">
               <p className="font-medium text-slate-200">Also in the workspace</p>
               <p className="mt-1 leading-snug">
                 Summarizer · Quiz Generator · Analogies · Mind Maps · Gap Diagnosis · Council View
@@ -358,7 +352,7 @@ function LearnPreview() {
           </div>
 
           <div className="mt-3 flex items-end gap-2 border-t border-white/[0.07] pt-3">
-            <div className="flex-1 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-[11px] text-slate-500">
+            <div className="flex-1 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-[12px] text-slate-400">
               Ask a question about this subject or topic…
             </div>
             <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-300 text-[#04131c]">
@@ -381,8 +375,8 @@ function PracticePreview() {
     <WindowFrame label="revisionary.app/practice/bio-q2">
       <div className="space-y-3 bg-[#070c18] p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-white">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+          <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-white">
+            <span className="h-2 w-2 rounded-full bg-emerald-400" />
             Biology
           </span>
           <Badge variant="outline">SL</Badge>
@@ -394,7 +388,7 @@ function PracticePreview() {
         </div>
 
         <div className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3.5">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-cyan-400/80">Cell biology · 1.3</p>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-cyan-400/80">Cell biology · 1.3</p>
           <p className="mt-1.5 text-[13px] font-medium leading-relaxed text-slate-100">
             Outline three features of the fluid mosaic model of the cell membrane.
           </p>
@@ -402,7 +396,7 @@ function PracticePreview() {
 
         <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
           <div className="flex items-center justify-between">
-            <p className="text-[11px] font-semibold text-slate-100">Your answer</p>
+            <p className="text-[12px] font-semibold text-slate-100">Your answer</p>
             <Badge variant="success">Saved</Badge>
           </div>
           <div className="mt-2.5 space-y-1.5" aria-hidden="true">
@@ -414,21 +408,21 @@ function PracticePreview() {
 
         <div className="rounded-xl border border-cyan-400/25 bg-cyan-400/[0.06] p-3">
           <div className="flex items-center justify-between">
-            <p className="text-[11px] font-semibold text-slate-100">Mark scheme · self-marking</p>
+            <p className="text-[12px] font-semibold text-slate-100">Mark scheme · self-marking</p>
             <span className="font-display text-lg font-semibold leading-none text-white">
               3<span className="text-[12px] text-slate-400"> / 3</span>
             </span>
           </div>
           <ul className="mt-2 space-y-1.5">
             {points.map((point) => (
-              <li key={point} className="flex items-start gap-2 text-[11px] leading-snug text-slate-200">
+              <li key={point} className="flex items-start gap-2 text-[12px] leading-snug text-slate-200">
                 <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-300" aria-hidden="true" />
                 {point}
               </li>
             ))}
           </ul>
         </div>
-        <p className="text-[10px] leading-snug text-slate-500">
+        <p className="text-[12px] leading-snug text-slate-400">
           Reveal the mark scheme after you attempt the question. AI examiner feedback is formative, not an official IB
           grade.
         </p>
@@ -458,7 +452,7 @@ function PlanPreview() {
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-[12px] font-semibold text-white">Weekly planner</p>
-            <p className="text-[10px] text-slate-500">Tasks placed by deadline · click to edit</p>
+            <p className="text-[12px] text-slate-400">Tasks placed by deadline · click to edit</p>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="flex h-6 w-6 items-center justify-center rounded-lg border border-white/10 text-slate-400">
@@ -479,41 +473,41 @@ function PlanPreview() {
                   : "flex min-h-[200px] flex-col rounded-xl border border-white/[0.07] bg-white/[0.02] p-1.5"
               }
             >
-              <div className="flex items-baseline justify-between px-1 pb-1.5">
+              <div className="flex items-baseline justify-between pb-1.5 pl-[9px] pr-1.5">
                 <span
                   className={
                     index === 0
-                      ? "text-[9px] font-semibold uppercase tracking-wide text-cyan-300"
-                      : "text-[9px] font-semibold uppercase tracking-wide text-slate-500"
+                      ? "text-[12px] font-semibold uppercase tracking-wide text-cyan-300"
+                      : "text-[12px] font-semibold uppercase tracking-wide text-slate-400"
                   }
                 >
                   {d.day}
                 </span>
-                <span className="text-[10px] tabular-nums text-slate-500">{d.date}</span>
+                <span className="text-[12px] tabular-nums text-slate-400">{d.date}</span>
               </div>
               <div className="flex flex-1 flex-col gap-1.5">
                 {d.tasks.map((task) => (
                   <div
                     key={task.title}
                     style={{ borderLeftColor: task.color }}
-                    className={`rounded-lg border border-l-[3px] border-white/[0.07] bg-white/[0.04] px-1.5 py-1.5 ${task.done ? "opacity-50" : ""}`}
+                    className={`rounded-lg border border-l-[3px] border-white/[0.07] bg-white/[0.04] px-1.5 py-1.5 ${task.done ? "bg-white/[0.02]" : ""}`}
                   >
                     <p
-                      className={`text-[10px] font-medium leading-snug ${task.done ? "text-slate-500 line-through" : "text-slate-100"}`}
+                      className={`text-[12px] font-medium leading-snug ${task.done ? "text-slate-400 line-through" : "text-slate-100"}`}
                     >
                       {task.title}
                     </p>
-                    <p className="mt-0.5 text-[9px] text-slate-500">{task.meta}</p>
+                    <p className="mt-0.5 text-[12px] text-slate-400">{task.meta}</p>
                   </div>
                 ))}
               </div>
-              <div className="mt-1.5 flex h-5 items-center justify-center rounded-lg border border-dashed border-white/10 text-[9px] text-slate-500">
+              <div className="mt-1.5 flex h-5 items-center justify-center rounded-lg border border-dashed border-white/10 text-[12px] text-slate-400">
                 + Add
               </div>
             </div>
           ))}
         </div>
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-[10px] text-slate-400">
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-[12px] text-slate-400">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1">
             <Target className="h-3 w-3 text-cyan-300" aria-hidden="true" />
             Smart recommendations included
@@ -538,7 +532,6 @@ function MindMapPreview() {
   return (
     <WindowFrame label="revisionary.app/learn?tool=mindmap">
       <div className="relative h-[300px] overflow-hidden bg-[#070c18] sm:h-[330px]">
-        <div className="absolute inset-0 rev-hero-grid opacity-40" aria-hidden="true" />
         <svg
           className="absolute inset-0 h-full w-full"
           viewBox="0 0 640 330"
@@ -557,9 +550,9 @@ function MindMapPreview() {
           <path d="M320 170 C410 204 448 248 496 276" fill="none" stroke="url(#mmLine)" strokeWidth="1.5" />
         </svg>
 
-        <div className="absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-0.5 rounded-2xl border border-cyan-300/40 bg-[linear-gradient(140deg,rgba(34,211,238,0.22),rgba(99,102,241,0.22))] px-4 py-2.5 text-center shadow-[0_0_40px_-8px_rgba(34,211,238,0.55)]">
+        <div className="absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-0.5 rounded-2xl border border-cyan-300/40 bg-[#0c1a2e] px-4 py-2.5 text-center">
           <span className="text-[12px] font-semibold text-white">Cell membrane</span>
-          <span className="text-[9px] uppercase tracking-[0.14em] text-cyan-200/80">Core topic</span>
+          <span className="text-[12px] uppercase tracking-[0.14em] text-cyan-200/80">Core topic</span>
         </div>
 
         {branches.map((branch) => (
@@ -569,13 +562,13 @@ function MindMapPreview() {
           >
             <div className="flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: branch.color }} />
-              <span className="text-[11px] font-medium leading-tight text-slate-100">{branch.label}</span>
+              <span className="text-[12px] font-medium leading-tight text-slate-100">{branch.label}</span>
             </div>
-            <p className="mt-1 pl-3 text-[9px] leading-snug text-slate-500">{branch.meta}</p>
+            <p className="mt-1 pl-3 text-[12px] leading-snug text-slate-400">{branch.meta}</p>
           </div>
         ))}
 
-        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[10px] text-slate-400">
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[12px] text-slate-400">
           Editable nodes · saved locally · AI expansion when connected
         </div>
       </div>
@@ -591,7 +584,7 @@ function MiniRing({ value }: { value: number }) {
     <svg viewBox="0 0 96 96" className="h-24 w-24 -rotate-90" aria-hidden="true">
       <defs>
         <linearGradient id="progressRingGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#67e8f9" />
+          <stop stopColor="#22d3ee" />
           <stop offset="1" stopColor="#818cf8" />
         </linearGradient>
       </defs>
@@ -601,7 +594,7 @@ function MiniRing({ value }: { value: number }) {
         cy="48"
         r={radius}
         fill="none"
-        stroke="url(#progressRingGrad)"
+        stroke="#22d3ee"
         strokeWidth="7"
         strokeLinecap="round"
         strokeDasharray={`${dash} ${circumference - dash}`}
@@ -626,16 +619,16 @@ function ProgressPreview() {
               <MiniRing value={58} />
               <div className="absolute inset-0 flex flex-col items-center justify-center">
                 <span className="font-display text-xl font-semibold leading-none text-white">58%</span>
-                <span className="mt-0.5 text-[9px] uppercase tracking-[0.12em] text-slate-500">Mastery</span>
+                <span className="mt-0.5 text-[12px] uppercase tracking-[0.12em] text-slate-400">Mastery</span>
               </div>
             </div>
             <div className="space-y-2 sm:hidden">
               <div>
-                <p className="text-[10px] text-slate-500">Accuracy</p>
+                <p className="text-[12px] text-slate-400">Accuracy</p>
                 <p className="font-display text-lg font-semibold leading-none text-white">75%</p>
               </div>
               <div>
-                <p className="text-[10px] text-slate-500">Topics tracked</p>
+                <p className="text-[12px] text-slate-400">Topics tracked</p>
                 <p className="font-display text-lg font-semibold leading-none text-white">13</p>
               </div>
             </div>
@@ -647,7 +640,7 @@ function ProgressPreview() {
               { label: "Topics tracked", value: "13" },
             ].map((tile) => (
               <div key={tile.label} className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3">
-                <p className="text-[9px] font-semibold uppercase tracking-[0.1em] text-slate-500">{tile.label}</p>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-slate-400">{tile.label}</p>
                 <p className="mt-1 font-display text-lg font-semibold leading-none text-white">{tile.value}</p>
               </div>
             ))}
@@ -656,8 +649,8 @@ function ProgressPreview() {
 
         <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5">
           <div className="flex items-center justify-between">
-            <p className="text-[11px] font-semibold text-slate-100">Study time · last 7 days</p>
-            <span className="text-[10px] text-slate-500">From completed sessions</span>
+            <p className="text-[12px] font-semibold text-slate-100">Study time · last 7 days</p>
+            <span className="text-[12px] text-slate-400">From completed sessions</span>
           </div>
           <svg viewBox="0 0 320 84" className="mt-2 h-20 w-full" role="img" aria-label="Demo study time trend">
             <defs>
@@ -683,7 +676,7 @@ function ProgressPreview() {
         <div className="space-y-2.5">
           {mastery.map((s) => (
             <div key={s.name}>
-              <div className="flex items-center justify-between text-[11px]">
+              <div className="flex items-center justify-between text-[12px]">
                 <span className="flex items-center gap-2 font-medium text-slate-200">
                   <span className="h-2 w-2 rounded-full" style={{ backgroundColor: s.color }} />
                   {s.name}
@@ -706,23 +699,17 @@ function ProgressPreview() {
 /* -------------------------------------------------------------------------- */
 
 function SectionHeading({
-  eyebrow,
   title,
   description,
   align = "left",
 }: {
-  eyebrow: string;
   title: string;
   description?: string;
   align?: "left" | "center";
 }) {
   return (
     <div className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-cyan-300">
-        <span className="h-px w-6 bg-cyan-400/60" aria-hidden="true" />
-        {eyebrow}
-      </p>
-      <h2 className="mt-3 font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-white sm:text-[40px]">
+      <h2 className="font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[40px]">
         {title}
       </h2>
       {description ? <p className="mt-4 text-[15px] leading-relaxed text-slate-400 sm:text-[16px]">{description}</p> : null}
@@ -730,22 +717,11 @@ function SectionHeading({
   );
 }
 
-function ShowcaseCaption({
-  index,
-  title,
-  description,
-}: {
-  index: string;
-  title: string;
-  description: string;
-}) {
+function ShowcaseCaption({ title, description }: { title: string; description: string }) {
   return (
-    <div className="mt-5 flex items-start gap-3 px-1">
-      <span className="mt-0.5 font-mono text-[11px] font-semibold tracking-widest text-cyan-400/80">{index}</span>
-      <div>
-        <h3 className="font-display text-[16px] font-semibold tracking-tight text-white">{title}</h3>
-        <p className="mt-1 text-[13px] leading-relaxed text-slate-400">{description}</p>
-      </div>
+    <div className="mt-5">
+      <h3 className="font-display text-[17px] font-semibold tracking-tight text-white">{title}</h3>
+      <p className="mt-1 max-w-xl text-[13.5px] leading-relaxed text-slate-400">{description}</p>
     </div>
   );
 }
@@ -872,13 +848,9 @@ export function LandingPage() {
       {/* Hero with animated 3D background                                 */}
       {/* ---------------------------------------------------------------- */}
       <section className="rev-hero-base relative overflow-hidden">
-        <div
-          className="rev-hero-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_75%_65%_at_55%_38%,black,transparent_78%)]"
-          aria-hidden="true"
-        />
         <OrbitalBackground className="opacity-95" />
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#04070f] via-[#04070f]/70 to-transparent lg:w-[62%] lg:via-[#04070f]/45"
+          className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#04070f] via-[#04070f]/55 to-transparent lg:w-[58%] lg:via-[#04070f]/30"
           aria-hidden="true"
         />
         <div
@@ -901,7 +873,7 @@ export function LandingPage() {
               <h1 className="mt-6 font-display text-[44px] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-[60px] xl:text-[70px]">
                 Master the IB.
                 <br />
-                <span className="rev-text-gradient">Rethink how you revise.</span>
+                <span className="text-cyan-300">Rethink how you revise.</span>
               </h1>
             </Reveal>
             <Reveal delay={140}>
@@ -942,10 +914,6 @@ export function LandingPage() {
 
                       <Reveal delay={180} className="relative z-10 w-full min-w-0">
             <Tilt max={5} className="relative w-full min-w-0">
-              <div
-                className="pointer-events-none absolute -inset-8 rounded-[2.5rem] bg-[radial-gradient(closest-side,rgba(34,211,238,0.25),rgba(99,102,241,0.15),transparent)] blur-2xl"
-                aria-hidden="true"
-              />
               <div className="relative animate-float-slow">
                 <HeroPreview />
               </div>
@@ -967,7 +935,7 @@ export function LandingPage() {
                     <CountUp value={stat.value} />
                   </p>
                   <p className="mt-3 text-[13.5px] font-medium text-slate-200">{stat.label}</p>
-                  <p className="mt-1 text-[12px] text-slate-500">{stat.hint}</p>
+                  <p className="mt-1 text-[12px] text-slate-400">{stat.hint}</p>
                 </div>
               ))}
             </div>
@@ -979,14 +947,9 @@ export function LandingPage() {
       {/* Product showcase — bento of real interface previews              */}
       {/* ---------------------------------------------------------------- */}
       <section id="product" className="relative scroll-mt-24 py-20 sm:py-28">
-        <div
-          className="pointer-events-none absolute inset-x-0 top-1/3 h-[420px] bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.12),transparent_65%)]"
-          aria-hidden="true"
-        />
         <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8">
           <Reveal>
             <SectionHeading
-              eyebrow="The product"
               title="One workspace. Every part of IB revision."
               description="Stop stitching together notes apps, flashcard tools, question banks and planners. Revisionary connects learning, practice, planning and progress in a single system designed around how the IB works."
             />
@@ -999,7 +962,6 @@ export function LandingPage() {
                   <LearnPreview />
                 </Tilt>
                 <ShowcaseCaption
-                  index="01"
                   title="AI learning workspace"
                   description="Seven study tools share one subject and topic context, so every explanation, quiz and mind map stays on the same page as your course."
                 />
@@ -1012,7 +974,6 @@ export function LandingPage() {
                   <PracticePreview />
                 </Tilt>
                 <ShowcaseCaption
-                  index="02"
                   title="IB past-paper practice"
                   description="Search the question library, answer in a calm exam-style workspace, then reveal the mark scheme to check your own work."
                 />
@@ -1025,7 +986,6 @@ export function LandingPage() {
                   <ProgressPreview />
                 </Tilt>
                 <ShowcaseCaption
-                  index="03"
                   title="Academic progress analytics"
                   description="Mastery, accuracy and study time come from your own activity. Honest signals show what to revise next."
                 />
@@ -1038,7 +998,6 @@ export function LandingPage() {
                   <PlanPreview />
                 </Tilt>
                 <ShowcaseCaption
-                  index="04"
                   title="Personalized study planner"
                   description="Place tasks by deadline, view your week at a glance and use local smart suggestions to decide what to study today."
                 />
@@ -1049,7 +1008,6 @@ export function LandingPage() {
               <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
                 <div className="min-w-0 lg:col-span-5">
                   <ShowcaseCaption
-                    index="05"
                     title="Mind mapping and analogies"
                     description="Turn a heavy topic into a clear visual map you can edit and keep. Use analogies to make abstract ideas click, then test them with a quiz."
                   />
@@ -1085,7 +1043,6 @@ export function LandingPage() {
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
           <Reveal>
             <SectionHeading
-              eyebrow="Features"
               title="Built for the way the IB actually works"
               description="Every feature earns its place. No filler dashboards, no invented answers, and no fake progress signals."
             />
@@ -1096,17 +1053,13 @@ export function LandingPage() {
               const Icon = feature.icon;
               return (
                 <Reveal key={feature.title} delay={index * 60} className={`min-w-0 ${feature.span}`}>
-                  <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0a1120]/80 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/30 hover:shadow-[0_28px_70px_-30px_rgba(34,211,238,0.35)] sm:p-7">
-                    <div
-                      className={`pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-gradient-to-br ${feature.accent ?? "from-cyan-400/20 to-indigo-500/10"} opacity-60 blur-2xl transition-opacity duration-300 group-hover:opacity-100`}
-                      aria-hidden="true"
-                    />
-                    <div className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-300 transition-colors duration-300 group-hover:bg-cyan-400/20">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
+                  <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0a1120]/80 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-[#0c1528] sm:p-7">
+                    <div className="relative flex items-center gap-3">
+                      <Icon className="h-5 w-5 shrink-0 text-cyan-300" aria-hidden="true" />
+                      <h3 className="font-display text-[19px] font-semibold tracking-tight text-white">
+                        {feature.title}
+                      </h3>
                     </div>
-                    <h3 className="relative mt-5 font-display text-[19px] font-semibold tracking-tight text-white">
-                      {feature.title}
-                    </h3>
                     <p className="relative mt-2.5 flex-1 text-[14px] leading-relaxed text-slate-400">
                       {feature.description}
                     </p>
@@ -1170,15 +1123,10 @@ export function LandingPage() {
       {/* How it works                                                     */}
       {/* ---------------------------------------------------------------- */}
       <section id="how-it-works" className="relative scroll-mt-24 border-t border-white/[0.06] py-20 sm:py-28">
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.08),transparent_65%)]"
-          aria-hidden="true"
-        />
         <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-7">
               <SectionHeading
-                eyebrow="How it works"
                 title="From first lesson to final paper"
                 description="A simple loop that keeps your revision honest: understand it, organise it, practise it, then let your own results guide what comes next."
               />
@@ -1198,28 +1146,19 @@ export function LandingPage() {
           </div>
 
           <div className="relative mt-14">
-            <div
-              className="pointer-events-none absolute left-0 right-0 top-[22px] hidden h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent lg:block"
-              aria-hidden="true"
-            />
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
               {STEPS.map((step, index) => {
                 const Icon = step.icon;
                 return (
                   <Reveal key={step.number} delay={index * 90}>
-                    <div className="group relative">
-                      <div className="flex items-center gap-4">
-                        <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-cyan-400/30 bg-[#071120] text-cyan-300 shadow-[0_0_30px_-10px_rgba(34,211,238,0.6)] transition-transform duration-300 group-hover:-translate-y-1">
-                          <Icon className="h-5 w-5" aria-hidden="true" />
-                        </span>
-                        <span className="font-mono text-[12px] font-semibold tracking-[0.2em] text-cyan-400/70">
-                          {step.number}
-                        </span>
+                    <div className="group relative border-t border-white/10 pt-5">
+                      <div className="flex items-center gap-3">
+                        <Icon className="h-5 w-5 shrink-0 text-cyan-300" aria-hidden="true" />
+                        <h3 className="font-display text-[18px] font-semibold tracking-tight text-white">
+                          {step.title}
+                        </h3>
                       </div>
-                      <h3 className="mt-5 font-display text-[18px] font-semibold tracking-tight text-white">
-                        {step.title}
-                      </h3>
-                      <p className="mt-2 text-[13.5px] leading-relaxed text-slate-400">{step.description}</p>
+                      <p className="mt-2.5 text-[13.5px] leading-relaxed text-slate-400">{step.description}</p>
                     </div>
                   </Reveal>
                 );
@@ -1237,7 +1176,6 @@ export function LandingPage() {
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-7">
               <SectionHeading
-                eyebrow="Subjects"
                 title="Your IB combination, not a fixed template"
                 description="The demo catalogue spans all six subject groups and the Core. Choose HL, SL and Core subjects in Settings and the workspace adapts to your combination."
               />
@@ -1261,14 +1199,14 @@ export function LandingPage() {
                   <div className="group h-full rounded-2xl border border-white/[0.08] bg-[#0a1120]/70 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/25 hover:bg-[#0c1528]/90">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-400/80">
+                        <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.18em] text-cyan-400/80">
                           {group.number === 0 ? "Core" : `Group ${group.number}`}
                         </p>
                         <h3 className="mt-1.5 font-display text-[17px] font-semibold tracking-tight text-white">
                           {group.name}
                         </h3>
                       </div>
-                      <span className="rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[11px] text-slate-400">
+                      <span className="rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[12px] text-slate-400">
                         {groupSubjects.length}
                       </span>
                     </div>
@@ -1287,7 +1225,7 @@ export function LandingPage() {
                         </span>
                       ))}
                     </div>
-                    <p className="mt-4 text-[12px] leading-relaxed text-slate-500">{group.description}</p>
+                    <p className="mt-4 text-[12px] leading-relaxed text-slate-400">{group.description}</p>
                   </div>
                 </Reveal>
               );
@@ -1302,20 +1240,18 @@ export function LandingPage() {
       <section className="relative border-t border-white/[0.06] py-20 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
           <Reveal>
-            <div className="relative overflow-hidden rounded-3xl border border-cyan-400/20 bg-[radial-gradient(120%_140%_at_0%_0%,rgba(34,211,238,0.22),transparent_46%),radial-gradient(120%_140%_at_100%_100%,rgba(99,102,241,0.3),transparent_52%),#070d1c] p-8 sm:p-12 lg:p-14">
-              <div className="rev-hero-grid pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" aria-hidden="true" />
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#070d1c] p-8 sm:p-12 lg:p-14">
               <div
-                className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-cyan-300/15 animate-pulse-glow"
+                className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/[0.06]"
                 aria-hidden="true"
               />
               <div
-                className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full border border-indigo-300/15"
+                className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full border border-white/[0.06]"
                 aria-hidden="true"
               />
               <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.35fr_1fr]">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-cyan-300">Start now</p>
-                  <h2 className="mt-3 max-w-2xl font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-[44px]">
+                  <h2 className="max-w-2xl font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-[44px]">
                     Your next revision session starts here.
                   </h2>
                   <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-slate-300">
@@ -1335,7 +1271,7 @@ export function LandingPage() {
                     Explore Learn
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
-                  <p className="text-center text-[12px] text-slate-500 lg:text-left">
+                  <p className="text-center text-[12px] text-slate-400 lg:text-left">
                     Demo content is original and not official IB material.
                   </p>
                 </div>
@@ -1372,7 +1308,7 @@ export function LandingPage() {
 
             <div className="grid grid-cols-2 gap-8 text-[13.5px] sm:grid-cols-3 lg:col-span-7">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Workspace</p>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-slate-400">Workspace</p>
                 <ul className="mt-3.5 space-y-2.5">
                   {[
                     { href: "/dashboard", label: "Dashboard" },
@@ -1388,7 +1324,7 @@ export function LandingPage() {
                 </ul>
               </div>
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Plan and track</p>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-slate-400">Plan and track</p>
                 <ul className="mt-3.5 space-y-2.5">
                   {[
                     { href: "/plan", label: "Study Planner" },
@@ -1404,8 +1340,8 @@ export function LandingPage() {
                 </ul>
               </div>
               <div className="col-span-2 sm:col-span-1">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Note</p>
-                <p className="mt-3.5 text-[12.5px] leading-relaxed text-slate-500">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-slate-400">Note</p>
+                <p className="mt-3.5 text-[12.5px] leading-relaxed text-slate-400">
                   Demo content is original and is not official IB material. Revisionary is not affiliated with the
                   International Baccalaureate Organization.
                 </p>
@@ -1413,10 +1349,10 @@ export function LandingPage() {
             </div>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-6 text-[12px] text-slate-500">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-6 text-[12px] text-slate-400">
             <span>© {new Date().getFullYear()} Revisionary</span>
             <span className="inline-flex items-center gap-2">
-              <kbd className="rounded-md border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-sans text-[10px] text-slate-400">
+              <kbd className="rounded-md border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-sans text-[12px] text-slate-400">
                 Ctrl K
               </kbd>
               Search the workspace from anywhere

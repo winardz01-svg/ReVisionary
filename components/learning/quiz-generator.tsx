@@ -463,7 +463,7 @@ export function QuizGenerator({
                           ) : null}
                           {question.type === "short-answer" && question.modelAnswer ? (
                             <div className="mt-2 rounded-md border border-border bg-surface-2/70 px-3 py-2">
-                              <span className="block text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
+                              <span className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">
                                 Model answer
                               </span>
                               <p className="mt-1 text-[13px] leading-relaxed text-foreground">{question.modelAnswer}</p>

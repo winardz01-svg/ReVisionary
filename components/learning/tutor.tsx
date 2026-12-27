@@ -280,7 +280,7 @@ export function Tutor({
                     key={message.id}
                     className="max-w-[92%] rounded-xl rounded-bl-sm border border-border bg-surface-2/80 px-3.5 py-2.5"
                   >
-                    <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-accent">Revisionary tutor</p>
+                    <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-accent">Revisionary tutor</p>
                     <p className="whitespace-pre-line text-[13px] leading-relaxed text-foreground">{message.content}</p>
                   </div>
                 );
@@ -289,9 +289,9 @@ export function Tutor({
             {sending ? (
               <div className="flex items-center gap-2 rounded-xl rounded-bl-sm border border-border bg-surface-2/80 px-3.5 py-2.5 text-[13px] text-muted">
                 <span className="flex gap-1" aria-hidden="true">
-                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted [animation-delay:0ms]" />
-                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted [animation-delay:120ms]" />
-                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted [animation-delay:240ms]" />
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted [animation-delay:0ms]" />
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted [animation-delay:160ms]" />
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted [animation-delay:320ms]" />
                 </span>
                 Tutor is thinking…
               </div>

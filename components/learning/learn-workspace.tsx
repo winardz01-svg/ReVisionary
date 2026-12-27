@@ -130,7 +130,7 @@ export function LearnWorkspace() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">AI workspace</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">AI workspace</p>
           <h2 className="mt-1 font-display text-[28px] font-semibold leading-[1.08] tracking-[-0.02em] text-foreground sm:text-[32px]">
             Learn
           </h2>
@@ -142,7 +142,7 @@ export function LearnWorkspace() {
           <span
             className={cn(
               "inline-block h-1.5 w-1.5 rounded-full",
-              aiStatus?.configured ? "bg-emerald-500 shadow-[0_0_8px_rgb(16,185,129)]" : "bg-amber-500",
+              aiStatus?.configured ? "bg-emerald-500" : "bg-amber-500",
             )}
             aria-hidden="true"
           />
@@ -157,7 +157,7 @@ export function LearnWorkspace() {
       <div className="grid gap-5 lg:grid-cols-[232px_minmax(0,1fr)] xl:grid-cols-[232px_minmax(0,1fr)_288px]">
         {/* Tool rail */}
         <Card className="h-fit rounded-2xl p-2 lg:sticky lg:top-20">
-          <p className="hidden px-2.5 pb-1.5 pt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted lg:block">
+          <p className="hidden px-2.5 pb-1.5 pt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted lg:block">
             Learning tools
           </p>
           <div className="flex gap-1 overflow-x-auto rev-scroll lg:flex-col lg:overflow-visible">
@@ -260,7 +260,7 @@ export function LearnWorkspace() {
         <aside className="hidden h-fit flex-col gap-4 xl:sticky xl:top-20 xl:flex" aria-label="Workspace context">
           {/* Active tool + context */}
           <Card className="rounded-2xl p-4">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Active tool</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Active tool</p>
             <div className="mt-3 flex items-center gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-accent-soft text-accent">
                 <ActiveToolIcon className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -294,11 +294,11 @@ export function LearnWorkspace() {
           {/* AI status */}
           <Card className="rounded-2xl p-4">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">AI status</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">AI status</p>
               <span
                 className={cn(
                   "h-2 w-2 rounded-full",
-                  aiStatus?.configured ? "bg-emerald-500 shadow-[0_0_8px_rgb(16,185,129)]" : "bg-amber-500",
+                  aiStatus?.configured ? "bg-emerald-500" : "bg-amber-500",
                 )}
                 aria-hidden="true"
               />
@@ -339,7 +339,7 @@ export function LearnWorkspace() {
 
           {/* Quick links */}
           <Card className="rounded-2xl p-2">
-            <p className="px-2.5 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Quick links</p>
+            <p className="px-2.5 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Quick links</p>
             <ul>
               {quickLinks.map((link) => {
                 const Icon = link.icon;

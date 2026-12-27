@@ -49,7 +49,7 @@ export function MasteryRing({
           <span className="font-display text-[26px] font-semibold leading-none tabular-nums text-foreground">
             {value === null ? "—" : `${Math.round(pct)}%`}
           </span>
-          {label ? <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.1em] text-muted">{label}</span> : null}
+          {label ? <span className="mt-1 text-[11px] font-medium uppercase tracking-[0.1em] text-muted">{label}</span> : null}
         </div>
       </div>
       {sublabel ? <p className="mt-2 max-w-[150px] text-center text-[12px] leading-snug text-muted">{sublabel}</p> : null}
@@ -91,13 +91,13 @@ export function BarChart({
                     d.value === 0
                       ? "bg-border/60"
                       : d.highlight
-                        ? "bg-[linear-gradient(180deg,var(--accent),color-mix(in_srgb,var(--iris)_75%,var(--accent)))] shadow-[0_0_18px_-4px_var(--accent)]"
+                        ? "bg-[linear-gradient(180deg,var(--accent),color-mix(in_srgb,var(--iris)_75%,var(--accent)))]"
                         : "bg-accent/30 group-hover:bg-accent/55",
                   )}
                   style={{ height: `${Math.max(d.value > 0 ? 6 : 2, pct)}%` }}
                 />
                 {d.value > 0 ? (
-                  <span className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 -translate-y-5 whitespace-nowrap rounded bg-foreground px-1.5 py-0.5 text-[10px] font-medium text-background opacity-0 transition-opacity group-hover:opacity-100">
+                  <span className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 -translate-y-5 whitespace-nowrap rounded bg-foreground px-1.5 py-0.5 text-[11px] font-medium text-background opacity-0 transition-opacity group-hover:opacity-100">
                     {d.value}
                     {unit}
                   </span>
@@ -112,7 +112,7 @@ export function BarChart({
           <span
             key={`${d.label}-label-${index}`}
             className={cn(
-              "flex-1 text-center text-[10px] leading-none",
+              "flex-1 text-center text-[11px] leading-none",
               d.highlight ? "font-semibold text-foreground" : "text-muted",
             )}
           >

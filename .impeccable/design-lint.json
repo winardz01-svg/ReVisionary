@@ -1,0 +1,86 @@
+{
+  "findings": [
+    {
+      "severity": "error",
+      "path": "typography.display.fontSize",
+      "message": "'clamp(2.75rem, 5vw, 4.375rem)' is not a valid dimension."
+    },
+    {
+      "severity": "warning",
+      "path": "colors.surface-3",
+      "message": "'surface-3' is defined but never referenced by any component.",
+      "rule": "orphaned-tokens"
+    },
+    {
+      "severity": "warning",
+      "path": "colors.muted",
+      "message": "'muted' is defined but never referenced by any component.",
+      "rule": "orphaned-tokens"
+    },
+    {
+      "severity": "warning",
+      "path": "colors.border",
+      "message": "'border' is defined but never referenced by any component.",
+      "rule": "orphaned-tokens"
+    },
+    {
+      "severity": "warning",
+      "path": "colors.border-strong",
+      "message": "'border-strong' is defined but never referenced by any component.",
+      "rule": "orphaned-tokens"
+    },
+    {
+      "severity": "warning",
+      "path": "colors.primary-soft",
+      "message": "'primary-soft' is defined but never referenced by any component.",
+      "rule": "orphaned-tokens"
+    },
+    {
+      "severity": "warning",
+      "path": "colors.iris",
+      "message": "'iris' is defined but never referenced by any component.",
+      "rule": "orphaned-tokens"
+    },
+    {
+      "severity": "warning",
+      "path": "colors.iris-soft",
+      "message": "'iris-soft' is defined but never referenced by any component.",
+      "rule": "orphaned-tokens"
+    },
+    {
+      "severity": "warning",
+      "path": "colors.light-background",
+      "message": "'light-background' is defined but never referenced by any component.",
+      "rule": "orphaned-tokens"
+    },
+    {
+      "severity": "warning",
+      "path": "colors.light-surface",
+      "message": "'light-surface' is defined but never referenced by any component.",
+      "rule": "orphaned-tokens"
+    },
+    {
+      "severity": "warning",
+      "path": "colors.light-foreground",
+      "message": "'light-foreground' is defined but never referenced by any component.",
+      "rule": "orphaned-tokens"
+    },
+    {
+      "severity": "warning",
+      "path": "colors.light-muted",
+      "message": "'light-muted' is defined but never referenced by any component.",
+      "rule": "orphaned-tokens"
+    },
+    {
+      "severity": "info",
+      "message": "Design system defines 18 colors, 6 typography scales, 5 rounding levels, 6 spacing tokens, 5 components.",
+      "rule": "token-summary"
+    }
+  ],
+  "summary": {
+    "errors": 1,
+    "warnings": 11,
+    "infos": 1
+  }
+}
+EXIT:1
